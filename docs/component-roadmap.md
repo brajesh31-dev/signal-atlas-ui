@@ -10,7 +10,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 02 | Service Notice | Read a disruption and its detour on an affected line | Verified on main |
 | 03 | Location Finder | Search a directory and select a matching map point | Verified on main |
 | 04 | Departure Board | Browse sorted departures in adjacent schedule windows | Local browser suite passed; CI tracked on main |
-| 05 | Platform Selector | Choose a boarding platform from a track schematic | Planned |
+| 05 | Platform Selector | Choose a boarding platform from a track schematic | Local browser suite passed; CI tracked on main |
 | 06 | Fare Cap Meter | Explain spending relative to a fare cap | Planned |
 | 07 | Transfer Clock | Calculate whether a walking connection fits a time budget | Planned |
 | 08 | Trip Timeline | Inspect already planned stops and connection durations | Planned |
