@@ -18,8 +18,10 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Build the offline gallery
         run: python3 build-preview.py
-      - name: Exercise all three controls
-        run: python3 verify-companions.py
+      - name: Exercise all Metro controls
+        run: |
+          python3 verify-companions.py
+          python3 verify-departures.py
       - name: Retain the offline preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
