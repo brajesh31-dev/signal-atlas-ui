@@ -1,0 +1,47 @@
+"""Build a self-contained, file:// compatible review gallery."""
+from pathlib import Path
+import base64, mimetypes, re
+kit=Path('kit')
+components=['branch-stepper','service-notice','location-finder']
+markup=[
+ ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
+  '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
+ ('02 / Service status','Open Harbor Line or Museum Spur to see the disruption and the alternative.',
+  '<atlas-service-notice></atlas-service-notice>'),
+ ('03 / Wayfinding','Search by station or district, then select from the list or the map.',
+  '<form><atlas-location-finder name="station"></atlas-location-finder></form>')
+]
+page='''<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Atlas · Metro controls</title>
+<style>
+*{box-sizing:border-box}html{background:#e7eef9;color:#112752;font:500 1rem/1.45 system-ui}
+body{margin:0;padding:1.25rem 1rem 3rem}main{width:min(43rem,100%);margin:auto}
+mast-head{display:block;border-bottom:1px solid #9db2d5;padding:1.25rem 0 .85rem;margin-bottom:1.8rem}
+h1,p{margin:0}h1{font-size:clamp(2.6rem,10vw,4.25rem);font-weight:790;letter-spacing:-.075em;line-height:.98;margin:.2rem 0 .38rem}
+.mast-note{color:#375175;font-size:.91rem}.overline{font:720 .68rem/1.35 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#234585}.tag{display:inline-block;margin-bottom:.33rem}
+.deck{display:grid;gap:2rem}article{min-width:0}article>header{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:.45rem}
+article>header p{font-size:.78rem;color:#314b70;text-align:right;line-height:1.27}
+@media(max-width:30rem){article>header{display:block}article>header p{text-align:left;margin-top:.2rem}body{padding-inline:.7rem}}
+</style>
+<main>
+<mast-head><p class="overline">Interactive preview · Metro edition</p><h1>Signal Atlas</h1><p class="mast-note">Three controls for choosing a path, reading a disruption, and finding a place.</p></mast-head>
+<div class="deck">
+'''
+for label,hint,component in markup:
+ page+=f'<article><header><span class="overline">{label}</span><p>{hint}</p></header>{component}</article>\n'
+page+='</div></main>\n'
+for name in components:
+ folder=kit/name
+ js=(folder/(name+'.js')).read_text()
+ for p in folder.iterdir():
+  if p.suffix not in ('.webp','.wav'):continue
+  mime={'webp':'image/webp','wav':'audio/wav'}[p.suffix[1:]]
+  data='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
+  js=js.replace("'./"+p.name+"'", "'"+data+"'")
+ js=re.sub(r"const (art|asset)\s*=.*?import\.meta\.url\)\.href;",r"const \1 = name => name;",js,count=1)
+ js=re.sub(r'\bexport class\b','class',js)
+ assert 'import.meta' not in js
+ if (folder/'demo.js').exists():js+='\n'+(folder/'demo.js').read_text()
+ page+='<script>(()=>{\n'+js+'\n})();</script>\n'
+Path('Signal-Atlas-Metro-Interactive.html').write_text(page+'</html>\n')
