@@ -6,7 +6,7 @@ components=['branch-stepper','service-notice','location-finder','departure-board
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
- ('02 / Service status','Open Harbor Line or Museum Spur to see the disruption and the alternative.',
+ ('02 / Service status','Pull the shutter down to reveal the detour. Slide it back up to restore the notice.',
   '<atlas-service-notice></atlas-service-notice>'),
  ('03 / Wayfinding','Search by station or district, then select from the list or the map.',
   '<form><atlas-location-finder name="station"></atlas-location-finder></form>'),
