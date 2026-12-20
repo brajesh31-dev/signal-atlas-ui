@@ -1,13 +1,13 @@
 # Signal Atlas · Metro controls
 
-![Metro Service Notice and Location Finder](docs/metro-controls.webp)
+![Service Notice showing the Harbor Line detour](docs/metro-controls.webp)
 
 Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yellow reserved for meaningful state. The first component release will ship when the [59-control inventory](docs/component-roadmap.md) is verified. Fictional stations and disruption copy are demo data, not feeds.
 
 | Component | What it does | Interaction |
 | --- | --- | --- |
 | Branch Stepper | Choose a path in a workflow | Drag and reverse the switch, use the keyboard, or tap Direct / Via approval. |
-| Service Notice | Tell visitors what is affected and how to continue | Open a line with a tap or Enter; the notice rolls down and draws its detour. Escape closes it and returns focus. |
+| Service Notice | Tell visitors what is affected and how to continue | Choose a line, then pull its shutter down to reveal the detour. Slide up to reverse; a button and arrow keys work too. |
 | Location Finder | Search a small directory and make a real selection | Filter by name, district, or code; use Arrow Down to reach results. Choose the map marker or matching result. Both reflect the same selection. |
 | Departure Board | Read scheduled and expected times and browse departure windows | Earlier/Later turn the board by one page. Delays and cancellations are labeled in text. |
 | Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys. Closed platforms are disabled; the chosen value is a real form field. |
@@ -29,7 +29,8 @@ Each component folder is standalone; keep its JavaScript and media together. Imp
 </script>
 ```
 
-Service Notice accepts an array of at most 12 service records. Status may be `normal`, `degraded`, or `outage`. Affected rows with an explanation or alternative are disclosure buttons. The expanded ID is `activeService`; `servicechange` emits `{ service, previous }` on user changes. The detour diagram is a symbolic illustration; instructions are text.
+Service Notice accepts an array of at most 12 service records. Status may be `normal`, `degraded`, or `outage`. Choose a service, then use the shutter for affected services with an explanation or alternative. The expanded ID is `activeService`; `servicechange` emits `{ service, previous }` on committed user changes. Optional `route: [start, destination, alternateStop]` labels the illustrative diagram when an alternative is provided. The diagram is not geographic; directions are given in text.
+ See the [shutter interaction guide](docs/service-notice.md) for keyboard controls and timing.
 
 ```html
 <script type="module" src="./location-finder/location-finder.js"></script>
