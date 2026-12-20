@@ -10,6 +10,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Service Notice | Tell visitors what is affected and how to continue | Open a line with a tap or Enter; the notice rolls down and draws its detour. Escape closes it and returns focus. |
 | Location Finder | Search a small directory and make a real selection | Filter by name, district, or code; use Arrow Down to reach results. Choose the map marker or matching result. Both reflect the same selection. |
 | Departure Board | Read scheduled and expected times and browse departure windows | Earlier/Later turn the board by one page. Delays and cancellations are labeled in text. |
+| Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys. Closed platforms are disabled; the chosen value is a real form field. |
 
 ## Use the components
 
@@ -63,3 +64,7 @@ The Verify Metro workflow runs the browser checks and saves the playable HTML as
 ## Departure Board
 
 Import `kit/departure-board/departure-board.js` and use `<atlas-departure-board page-size="4"></atlas-departure-board>`. Assign `departures` an array of records with string `id` and `destination`, integer `minute` (minutes from the service day's midnight), and optional `line`, `platform`, `estimatedMinute` or boolean `cancelled`. Up to 240 entries are accepted. The board is sorted by the posted schedule and marks estimates separately; inputs from 1440 onward are labeled next day. It never infers live status. User paging emits `departurepagechange` with one-based `page`, `previous`, `total`, and the visible record IDs. Programmatic updates reset paging silently.
+
+## Platform Selector
+
+Import `kit/platform-selector/platform-selector.js` and use `<atlas-platform-selector name="platform" required></atlas-platform-selector>` in a form. Assign `platforms` a list of up to eight records with unique string `id`, display `code`, `label`, optional `guidance`, and boolean `closed`. Choose a reset default with `default-value`. A closed or missing option never becomes a submitted value. Actual user changes emit `platformchange` with `{ id, previous }`.
