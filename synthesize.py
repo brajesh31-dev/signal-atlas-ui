@@ -20,3 +20,4 @@ def make(path, seconds, definition):
   out.writeframes(struct.pack('<'+'h'*len(samples),*samples))
 make('service-notice/notice-latch.wav',.19,[(0,.20,430,37,1.3),(.019,.12,221,52,.55),(.067,.07,803,55,1)])
 make('location-finder/finder-fix.wav',.23,[(0,.20,698,32,.14),(.042,.16,932,29,.10),(.055,.065,1397,34,0)])
+make('departure-board/flap-turn.wav',.19,[(0,.13,230,67,1.8),(.036,.10,405,56,1.72),(.075,.085,218,68,1.58),(.113,.085,475,74,1.43)])
