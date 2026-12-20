@@ -22,6 +22,7 @@ jobs:
         run: |
           python3 verify-companions.py
           python3 verify-departures.py
+          python3 verify-platforms.py
       - name: Retain the offline preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
