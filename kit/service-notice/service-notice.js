@@ -1,76 +1,7 @@
 const asset = name => new URL(name, import.meta.url).href;
-const el = (tag, className, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-};
-const states = {normal: 'Running', degraded: 'Limited', outage: 'Suspended'};
+const states={normal:'Running',degraded:'Limited',outage:'Suspended'};
 export class AtlasServiceNotice extends HTMLElement {
-  #services = []; #active = null; #scope = ''; #updated = ''; #audio;
-  constructor() {
-    super();
-    const root = this.attachShadow({mode:'open'});
-    root.innerHTML = `
-<style>
-:host{display:block;container-type:inline-size;color:#112752;font:500 .95rem/1.45 Arial,system-ui,sans-serif;--route:#1743c9;--edge:#c9d6e8;--muted:#4b5e7c;--paper:#fcfdff;--mono:ui-monospace,monospace}
-*{box-sizing:border-box}[hidden]{display:none!important}
-section.board{border:1px solid #91abd2;border-top:.49rem solid var(--route);background:var(--paper);box-shadow:0 .65rem 1.7rem #263a6215}
-header{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding:1.15rem 1.35rem .95rem;background:#f9fcff;border-bottom:1px solid var(--edge)}
-h2,p{margin:0}h2{margin-top:.3rem;font:780 clamp(1.65rem,6vw,2.8rem)/.98 system-ui;letter-spacing:-.07em}
-.micro,.counter,footer{font:700 .68rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.10em;color:var(--muted)}
-.tools{display:flex;align-items:center;gap:.4rem}
-button{font:inherit;color:inherit;cursor:pointer}
-.sound{min-height:2.75rem;padding:.34rem .5rem;background:white;color:#112752;border:1px solid var(--edge);border-radius:.22rem;font:700 .66rem var(--mono);white-space:nowrap}
-.code{background:var(--route);color:white;font:770 .73rem/1 var(--mono);padding:.42rem .46rem;border-radius:.22rem}
-.sheet{background:var(--plate) center/cover,#f3f7fd;padding:1.06rem 1.35rem 1.2rem}
-.legend{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.5rem}.counter{text-align:right;letter-spacing:.035em}
-.lines{list-style:none;margin:0;padding:0;border:1px solid #a7b9d4;background:#fcfdff;box-shadow:0 .27rem .5rem #142f5c16}
-li+li{border-top:1px solid var(--edge)}
-.trigger{display:grid;grid-template-columns:2.08rem minmax(0,1fr) auto 1.25rem;gap:.7rem;align-items:center;text-align:left;min-height:3.2rem;width:100%;padding:.28rem .72rem;background:transparent;border:0}
-button.trigger:hover{background:#ecf3ff}.trigger strong{font:740 .94rem/1.2 system-ui;overflow-wrap:anywhere}
-.badge{height:1.85rem;display:grid;place-items:center;background:#183994;color:#fff;font:770 .73rem var(--mono);border-radius:.14rem}
-.trigger .state{color:#354d70;font:700 .7rem/1.2 var(--mono);white-space:nowrap}
-li:not([data-state=normal]) .state{background:#ffe17b;color:#4b3600;padding:.22rem .33rem}
-.arrow{font:760 1.18rem/1 var(--mono);text-align:center;color:var(--route);transition:rotate .28s cubic-bezier(.2,.72,.3,1)}
-[aria-expanded=true] .arrow{rotate:90deg}
-.roll{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.24,.74,.23,1)}
-li[data-open=true] .roll{grid-template-rows:1fr}
-.roll-mask{overflow:hidden;min-height:0}
-.roll-content{padding:.55rem .8rem .85rem;border-top:1px dashed #9fb5d6;background:#eef4ff;transform:translateY(-.6rem);transition:transform .33s cubic-bezier(.24,.78,.24,1)}
-li[data-open=true] .roll-content{transform:none}
-.reroute{width:100%;height:2.6rem;display:block;margin:.05rem 0 .1rem}
-.reroute .track{stroke:#8a9ebf;stroke-width:2;stroke-dasharray:4 5;fill:none}
-.reroute .detour{stroke:var(--route);stroke-width:3.6;stroke-linecap:round;fill:none;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .18s linear}
-li[data-open=true] .detour{stroke-dashoffset:0;transition:stroke-dashoffset .47s .11s cubic-bezier(.22,.73,.3,1)}
-.reroute .endpoint{fill:#fcfdff;stroke:#173d99;stroke-width:2}.reroute .gap{stroke:#6a4a01;stroke-width:2}
-.copy{font-size:.86rem;color:#28426b}.copy+.copy{margin-top:.38rem}.copy strong{color:#112752}
-footer{padding:.74rem 1.35rem;letter-spacing:.04em;border-top:1px solid var(--edge);overflow-wrap:anywhere}
-:focus-visible{outline:3px solid var(--route);outline-offset:-3px}
-@container(max-width:30rem){header,.sheet,footer{padding-inline:.78rem}.trigger{gap:.42rem;padding-inline:.47rem}.badge{height:1.55rem}.trigger .state{font-size:.67rem}.legend{align-items:flex-start}.code{display:none}}
-@media(prefers-reduced-motion:reduce){.arrow,.roll,.roll-content,.reroute .detour{transition:none!important}}
-</style>
-<section class="board" aria-labelledby="notice-title">
-<header><div><div class="micro">Signal Atlas · 02</div><h2 id="notice-title">Service notice</h2></div><div class="tools"><button type="button" class="sound" aria-label="Service notice sound" aria-pressed="true">Sound on</button><span class="code" aria-hidden="true">SN</span></div></header>
-<div class="sheet"><div class="legend"><span class="micro">Service board</span><span class="counter" role="status"></span></div><ul class="lines" aria-label="Service lines"></ul><p class="empty" hidden>No service information provided.</p></div><footer></footer>
-</section>`;
-    root.querySelector('.sheet').style.setProperty('--plate', `url("${asset('./notice-enamel.webp')}")`);
-    this.#audio = new Audio(asset('./notice-latch.wav'));
-    this.#audio.preload = 'auto';
-    this.#audio.volume = .48;
-    root.querySelector('.sound').addEventListener('click', e => {
-      const b=e.currentTarget, on=b.getAttribute('aria-pressed')!=='true';
-      b.setAttribute('aria-pressed',String(on)); b.textContent=on?'Sound on':'Sound off';
-      if(!on) this.#audio.pause();
-    });
-    root.addEventListener('keydown', e => {
-      if (e.key !== 'Escape' || this.#active === null) return;
-      e.preventDefault();
-      const button = this.#buttonFor(this.#active);
-      this.#open(null);
-      button?.focus({preventScroll:true});
-    });
-  }
+  #services=[]; #active=null; #selected=null; #scope=''; #updated=''; #cancel=()=>{}; #render=()=>{};
   get activeService(){return this.#active;}
   set notice(value) {
     const data=value ?? {}, seen=new Set();
@@ -81,57 +12,179 @@ footer{padding:.74rem 1.35rem;letter-spacing:.04em;border-top:1px solid var(--ed
       if(seen.has(id))return [];
       seen.add(id);
       return [{id,code:String(s.code??i+1), name:String(s.name??'Service'),
-        status:Object.hasOwn(states,s.status)?s.status:'normal',explanation:String(s.explanation??''),alternative:String(s.alternative??'')}];
+        status:Object.hasOwn(states,s.status)?s.status:'normal',explanation:String(s.explanation??''),alternative:String(s.alternative??''),route:Array.isArray(s.route)&&s.route.length===3?s.route.map(v=>String(v).slice(0,22)):null}];
     });
     if (!this.#services.some(s=>s.id===this.#active&&this.#expandable(s))) this.#active=null;
+    this.#cancel();
     this.#render();
   }
-  connectedCallback(){this.#render();}
-  #expandable(s){return s.status!=='normal'&&Boolean(s.explanation||s.alternative);}
-  #buttonFor(id){return [...this.shadowRoot.querySelectorAll('button.trigger')].find(b=>b.dataset.id===id);}
-  #sync(){
-    for(const row of this.shadowRoot.querySelectorAll('li')){
-      const open=this.#active!==null&&row.dataset.id===this.#active;
-      row.dataset.open=String(open);
-      row.querySelector('button')?.setAttribute('aria-expanded',String(open));
-      const roll=row.querySelector('.roll');
-      if(roll){roll.inert=!open;roll.setAttribute('aria-hidden',String(!open));}
-    }
-  }
-  #open(id){
-    const previous=this.#active;
-    if(previous===id)return;
-    this.#active=id;this.#sync();
-    if(id!==null && this.shadowRoot.querySelector('.sound').getAttribute('aria-pressed')==='true'){
-      this.#audio.currentTime=0;this.#audio.play().catch(()=>{});
-    }
-    this.dispatchEvent(new CustomEvent('servicechange',{bubbles:true,composed:true,detail:{service:id,previous}}));
-  }
-  #render(){
-    const r=this.shadowRoot, list=r.querySelector('.lines'), focused=r.activeElement?.dataset.id;
-    list.replaceChildren();list.hidden=!this.#services.length;r.querySelector('.empty').hidden=!!this.#services.length;
-    const n=this.#services.filter(s=>s.status!=='normal').length;
-    r.querySelector('.counter').textContent=this.#services.length?(n?`${n} ${n===1?'line':'lines'} affected`:'All lines running'):'No status available';
-    const footer=r.querySelector('footer');footer.textContent=[this.#scope,this.#updated].filter(Boolean).join(' · ');footer.hidden=!footer.textContent;
-    this.#services.forEach((s,i)=>{
-      const row=el('li');row.dataset.id=s.id;row.dataset.state=s.status;
-      const can=this.#expandable(s), control=el(can?'button':'div','trigger');
-      const arrow=el('span','arrow',can?'›':'');arrow.setAttribute('aria-hidden','true');
-      control.append(el('span','badge',s.code),el('strong','',s.name),el('span','state',states[s.status]),arrow);row.append(control);
-      if(can){
-        control.type='button';control.dataset.id=s.id;control.setAttribute('aria-controls','service-detail-'+i);
-        control.addEventListener('click',()=>this.#open(this.#active===s.id?null:s.id));
-        const roll=el('div','roll');roll.id='service-detail-'+i;
-        const mask=el('div','roll-mask'), inside=el('div','roll-content');
-        if(s.alternative)inside.insertAdjacentHTML('beforeend',`<svg class="reroute" viewBox="0 0 300 44" aria-hidden="true"><path class="track" d="M12 13H286"/><path class="detour" pathLength="100" d="M12 13H67Q74 13 80 19L96 34Q100 38 108 38H181Q190 38 195 33L210 19Q216 13 224 13H286"/><circle class="endpoint" cx="12" cy="13" r="5"/><circle class="endpoint" cx="286" cy="13" r="5"/><path class="gap" d="m146 9 8 8m0-8-8 8"/></svg>`);
-        if(s.explanation)inside.append(el('p','copy',s.explanation));
-        if(s.alternative){const p=el('p','copy');p.append(el('strong','','Use instead: '),document.createTextNode(s.alternative));inside.append(p);}
-        mask.append(inside);roll.append(mask);row.append(roll);
+  constructor(){
+    super();
+    const root=this.attachShadow({mode:'open'});
+    root.innerHTML=`<style>:host{display:block;container-type:inline-size;color:#12264e;font:500 1rem/1.42 system-ui}
+*{box-sizing:border-box}[hidden]{display:none!important}p,h2,h3{margin:0}
+.board{--ink:#12264e;--blue:#1743c9;--edge:#a9bddc;--muted:#3c587a;--open:0;border:1px solid #8ca7ce;border-top:.5rem solid var(--blue);background:#fbfdff;box-shadow:0 .7rem 2rem #10284f2b}
+.head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:1.16rem 1.25rem .93rem;border-bottom:1px solid var(--edge)}
+.kicker,.code,.status,.state,.slot,.stop-label{font:750 .68rem/1.32 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.kicker,.slot{color:var(--muted)}
+h2#title{font:800 clamp(1.75rem,6vw,2.95rem)/1 system-ui;letter-spacing:-.066em;margin-top:.28rem}
+.tools{display:flex;align-items:center;gap:.43rem}
+.code{background:var(--blue);color:#fff;padding:.43rem .48rem;border-radius:.2rem}
+button{font:inherit;cursor:pointer;color:inherit;min-height:2.75rem;touch-action:manipulation}
+.sound{font:700 .67rem/1.2 ui-monospace,monospace;white-space:nowrap;border:1px solid var(--edge);background:#f5f9ff;padding:.37rem .47rem;border-radius:.2rem}
+button:focus-visible{outline:.17rem solid #1743c9;outline-offset:.13rem}
+.notice{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.63rem 1.24rem;background:#f1f6ff;border-bottom:1px solid var(--edge)}
+.notice strong{font-size:.88rem}.status{color:#342600;background:#ffda68;border:1px solid #b48a35;padding:.18rem .34rem;white-space:nowrap}
+.scene{margin:0;padding:.78rem 1.1rem .7rem;background:#e8eff9 var(--plate) center/cover;border-bottom:1px solid #9ab1d4}
+.cutaway{position:relative;border:1px solid #90a8cc;border-bottom:.25rem solid #7d9bc2;background:#edf4fe;overflow:hidden;isolation:isolate}
+.cutaway svg{display:block;width:100%;height:auto;aspect-ratio:640/238;background:repeating-linear-gradient(0deg,#fff0 0 17px,#8ca7ce18 17px 18px)}
+.direct,.alt,.connector{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.direct{stroke:#244d95;stroke-width:7}.blocked{stroke:#6e5c35;stroke-width:5;stroke-dasharray:6 8;opacity:.62}
+.alt{stroke:#a7c0e4;stroke-width:7}.connector{stroke:#1743c9;stroke-width:7;stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--open)) * 100px)}
+.board[data-open=true]:not([data-grab=true]) .connector{transition:stroke-dashoffset .45s .13s cubic-bezier(.21,.72,.22,1)}
+.board[data-open=false]:not([data-grab=true]) .connector{transition:stroke-dashoffset .21s ease-in}
+.station{fill:#fff;stroke:#173979;stroke-width:3}.alt-station{fill:#f4f8ff;stroke:#5b7fac;stroke-width:2.5}
+.board[data-open=true] .alt-station{stroke:#1743c9;fill:#ffda68}
+.stop-label{font-size:17px;letter-spacing:.03em;fill:#1e3e71}.small-svg{font:750 12px ui-monospace,monospace;letter-spacing:.09em;fill:#526885}
+.drawer{position:absolute;z-index:2;top:41%;left:30%;width:40%;height:39%;transform:translateY(calc(var(--open) * 57%));transition:transform .31s cubic-bezier(.19,.79,.27,1.10)}
+.board[data-grab=true] .drawer{transition:none}
+.shutter{position:absolute;inset:8% 0 -3%;display:grid;place-items:center;padding-top:22%;border:1px solid #355181;border-top:.29rem solid #f5f8ff;border-bottom:.29rem solid #234778;background:repeating-linear-gradient(0deg,#61769b 0 1px,#d8e4f4 1px 10px,#a0b7d5 10px 12px,#eaf1fa 12px 14px);box-shadow:inset 0 0 0 .12rem #8ca8cc,0 .44rem .55rem #223d6b47;color:#143168}
+.shutter::after,.shutter::before{content:"";position:absolute;top:.29rem;bottom:.25rem;width:.18rem;background:#2e4b7a;opacity:.65}
+.shutter::before{left:.28rem}.shutter::after{right:.28rem}
+.slot{padding:.15rem .3rem;background:#eaf1faf0;border:1px solid #7393bf;text-align:center;font-size:clamp(.44rem,1.77vw,.68rem);line-height:1.12}
+.pull{position:absolute;left:50%;top:8%;width:min(81%,12rem);transform:translate(-50%,-42%);padding:0;border:0;display:grid;place-items:center;background:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;min-height:2.75rem}
+.pull img{width:100%;height:auto;aspect-ratio:5 / 1;object-fit:fill;pointer-events:none;filter:drop-shadow(0 2px 3px #172d5a83)}
+.board[data-grab=true] .pull{cursor:grabbing}
+.scene-note{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#264778;margin-top:.48rem;font-size:.75rem;font-weight:700}
+.scene-note .state{letter-spacing:.04em;text-align:right}
+.instructions{padding:.8rem 1.25rem .88rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.instructions h3{font:760 .99rem/1.25 system-ui;color:#17336a}.instructions p{font-size:.82rem;color:#3c567a;margin-top:.18rem}
+.toggle{border:1px solid #2348b7;background:#1743c9;color:#fff;min-height:2.75rem;font:750 .81rem/1.2 system-ui;padding:.4rem .58rem;flex:0 0 auto}
+.board[data-open=true] .toggle{background:#edf3ff;color:#193d9e}
+@container(max-width:31rem){.head,.notice,.scene,.instructions{padding-inline:.72rem}.code{display:none}.notice strong{font-size:.79rem}.notice{gap:.4rem}.status{font-size:.6rem}.cutaway svg{aspect-ratio:640/290}.slot{padding:.11rem .22rem}.instructions{align-items:flex-start}.toggle{max-width:7rem}.scene-note{font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){.drawer,.connector{transition:none!important}}
+
+.notice{flex-wrap:wrap}.notice label{display:flex;align-items:center;gap:.45rem;max-width:100%;min-width:0}.notice select{font:inherit;font-size:.82rem;color:#12264e;background:#fbfdff;border:1px solid #829ec8;border-radius:.2rem;min-height:2.75rem;min-width:0;max-width:100%;padding:.25rem .4rem}.status[data-state=normal]{color:#284263;background:#eef4fd;border-color:#9caecd}.notice+footer{border-top:1px solid var(--edge)}footer{padding:.55rem .8rem;color:#3c587a;font-size:.75rem}.instructions>div{min-width:0;overflow-wrap:anywhere}.board[data-detour=false] :is(.alt,.connector,.alt-station,.stop-label){visibility:hidden}.slot{max-width:91%;overflow-wrap:anywhere}
+</style>
+<section class="board" data-open="false" aria-labelledby="title">
+ <header class="head"><div><div class="kicker">Signal Atlas · 02</div><h2 id="title">Service notice</h2></div><div class="tools"><button class="sound" type="button" aria-label="Service notice sound" aria-pressed="true">Sound on</button><span class="code" aria-hidden="true">SN</span></div></header>
+ <div class="notice"><label><strong>Service</strong><select aria-label="Service line"></select></label><span class="status" role="status"></span></div>
+ <figure class="scene" hidden>
+ <div class="cutaway">
+ <svg viewBox="0 0 640 238" preserveAspectRatio="none" role="img" aria-label="Illustrative diagram of a service interruption">
+ <path class="direct" d="M74 62H224m192 0H566"/>
+ <path class="direct blocked" d="M225 62H414"/>
+ <path d="M311 53l18 18m0-18-18 18" stroke="#775415" stroke-width="3" stroke-linecap="round"/>
+ <text x="320" y="40" text-anchor="middle" class="small-svg">INTERRUPTION</text>
+ <path class="alt" d="M106 62h66q14 0 24 13l39 38q10 10 25 10h120q15 0 25-10l39-38q10-13 24-13h66"/>
+ <path class="connector" pathLength="100" d="M106 62h66q14 0 24 13l39 38q10 10 25 10h120q15 0 25-10l39-38q10-13 24-13h66"/>
+ <circle class="station" cx="106" cy="62" r="8"/><circle class="station" cx="534" cy="62" r="8"/><circle class="alt-station" cx="320" cy="123" r="7"/>
+ <text x="75" y="99" class="stop-label">Start</text><text x="567" y="99" text-anchor="end" class="stop-label">Destination</text>
+ <text x="320" y="108" text-anchor="middle" class="stop-label">Alternate stop</text>
+ </svg>
+ <div class="drawer"><div class="shutter" aria-hidden="true"><span class="slot">Shuttle route under panel</span></div><button class="pull" type="button" aria-label="Detour shutter" aria-describedby="instructions" aria-controls="detail" aria-expanded="false"><img alt=""></button></div>
+ </div>
+ <figcaption class="scene-note"><span id="instructions">Drag down to reveal the detour, up to tuck it away.</span><span class="state">Illustrative route</span></figcaption>
+ </figure>
+ <div class="instructions"><div id="detail" role="status" aria-live="polite"><h3></h3><p></p><p class="advice"></p></div><button type="button" class="toggle" aria-expanded="false" aria-controls="detail">Show detour ↓</button></div>
+<footer hidden></footer>
+</section>
+`;
+    const board=root.querySelector('.board'),pull=root.querySelector('.pull'),toggle=root.querySelector('.toggle'),
+      sound=root.querySelector('.sound'),detail=root.querySelector('#detail'),slot=root.querySelector('.slot'),
+      select=root.querySelector('select'),figure=root.querySelector('figure'),status=root.querySelector('.status'),
+      title=detail.querySelector('h3'),copy=detail.querySelector('p'),advice=detail.querySelector('.advice'),
+      footer=root.querySelector('footer'),stops=[...root.querySelectorAll('.stop-label')];
+    board.style.setProperty('--plate','url("'+asset('./notice-enamel.webp')+'")');
+    pull.querySelector('img').src=asset('./shutter-pull.webp');
+    let drag=null,suppress=false,audio=null;
+    const service=()=>this.#services.find(s=>s.id===this.#selected);
+    const expanded=()=>this.#active!==null;
+    const clamp=n=>Math.min(1,Math.max(0,n));
+    const set=n=>board.style.setProperty('--open',String(n));
+    const prepare=()=>{if(sound.getAttribute('aria-pressed')==='false')return;
+      try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}};
+    const clack=on=>{if(sound.getAttribute('aria-pressed')==='false'||audio?.state!=='running')return;
+      for(const [delay,pitch] of (on?[[0,146],[.042,260]]:[[0,228],[.052,127]])){
+        const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain(),end=t+.067;
+        o.type='triangle';o.frequency.setValueAtTime(pitch,t);o.frequency.exponentialRampToValueAtTime(pitch*.64,end);
+        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.11,t+.003);g.gain.exponentialRampToValueAtTime(.0001,end);
+        o.connect(g).connect(audio.destination);o.start(t);o.stop(end);o.onended=()=>{o.disconnect();g.disconnect();};
       }
-      list.append(row);
+    };
+    const sync=()=>{
+      const s=service(),open=expanded(),can=Boolean(s&&this.#expandable(s));
+      set(Number(open));board.dataset.open=String(open);figure.hidden=!can;toggle.hidden=!can;
+      select.disabled=!s;status.textContent=s?states[s.status]:'No status';status.dataset.state=s?.status??'normal';
+      for(const b of [pull,toggle])b.setAttribute('aria-expanded',String(open));
+      const detour=Boolean(s?.alternative);
+      title.textContent=s?open?(detour?'Replacement route':'Service details'):s.name:'No service information provided';
+      copy.textContent=open?(s?.explanation??''):can?'Open the shutter for '+(detour?'the replacement route.':'service details.'):'';
+      advice.textContent=open?(s?.alternative??''):'';
+      slot.textContent=open?(detour?'Detour revealed':'Notice open'):(detour?'Shuttle route under panel':'Service notice under panel');
+      toggle.textContent=open?'Close notice ↑':detour?'Show detour ↓':'Open notice ↓';
+      root.querySelector('#instructions').textContent=detour?'Drag down to reveal the detour, up to tuck it away.':'Drag down for details, up to close.';
+      board.dataset.detour=String(detour);
+      ['Start','Destination','Alternate stop'].forEach((label,i)=>stops[i].textContent=s?.route?.[i]??label);
+      root.querySelector('svg').setAttribute('aria-label',s?.route?.length?'Illustrative detour: '+s.route[0]+' to '+s.route[1]+' via '+s.route[2]:'Illustrative diagram of a service interruption and detour');
+    };
+    const commit=(next,audible=true)=>{
+      const id=next&&service()&&this.#expandable(service())?this.#selected:null, previous=this.#active;
+      if(id===previous){set(Number(expanded()));return;}
+      this.#active=id;sync();if(audible)clack(expanded());
+      this.dispatchEvent(new CustomEvent('servicechange',{bubbles:true,composed:true,detail:{service:id,previous}}));
+    };
+    const stop=(e,release)=>{
+      if(!drag||(e&&e.pointerId!==drag.id))return;
+      const active=drag;drag=null;board.dataset.grab='false';
+      if(pull.hasPointerCapture(active.id))pull.releasePointerCapture(active.id);
+      if(active.moved||!release){suppress=true;setTimeout(()=>{suppress=false;},130);}
+      commit(release&&active.moved?active.amount>=.52:expanded());
+    };
+    this.#cancel=()=>stop(null,false);
+    this.#render=()=>{
+      if(this.#active!==null)this.#selected=this.#active;
+      if(!this.#services.some(s=>s.id===this.#selected))
+        this.#selected=(this.#services.find(s=>this.#expandable(s))??this.#services[0])?.id??null;
+      select.replaceChildren(...this.#services.map(s=>new Option(s.code+' · '+s.name+' · '+states[s.status],s.id)));
+      if(this.#selected!==null)select.value=this.#selected;
+      footer.textContent=[this.#scope,this.#updated].filter(Boolean).join(' · ');footer.hidden=!footer.textContent;sync();
+    };
+    select.addEventListener('change',()=>{
+      this.#cancel();this.#selected=select.value;
+      if(expanded())commit(false,false);else sync();
     });
-    this.#sync();
-    if(focused!==undefined)this.#buttonFor(focused)?.focus({preventScroll:true});
+    pull.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0||drag)return;
+      const travel=root.querySelector('.drawer').getBoundingClientRect().height*.57;
+      drag={id:e.pointerId,y:e.clientY,travel,amount:Number(expanded()),moved:false};
+      board.dataset.grab='true';prepare();pull.setPointerCapture(e.pointerId);
+    });
+    pull.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const dy=e.clientY-drag.y;drag.moved||=Math.abs(dy)>6;
+      drag.amount=clamp(Number(expanded())+dy/Math.max(29,drag.travel));if(drag.moved)set(drag.amount);
+    });
+    pull.addEventListener('pointerup',e=>stop(e,true));
+    for(const type of ['pointercancel','lostpointercapture'])pull.addEventListener(type,e=>stop(e,false));
+    pull.addEventListener('click',e=>{if(suppress&&e.detail>0){e.preventDefault();return;}prepare();commit(!expanded());});
+    toggle.addEventListener('click',()=>{this.#cancel();prepare();commit(!expanded());});
+    root.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&(drag||expanded())&&e.target!==select){
+        e.preventDefault();if(drag)this.#cancel();else{prepare();commit(false);pull.focus({preventScroll:true});}
+      }
+      if(!drag&&e.target===pull&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
+        e.preventDefault();prepare();commit(e.key==='ArrowDown');
+      }
+    });
+    sound.addEventListener('click',()=>{
+      const on=sound.getAttribute('aria-pressed')!=='true';
+      if(!on&&audio?.state==='running')audio.suspend().catch(()=>{});
+      sound.textContent=on?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(on));
+    });
   }
+  connectedCallback(){this.#render();}
+  disconnectedCallback(){this.#cancel();}
+  #expandable(s){return s.status!=='normal'&&Boolean(s.explanation||s.alternative);}
 }
 if(!customElements.get('atlas-service-notice'))customElements.define('atlas-service-notice',AtlasServiceNotice);
