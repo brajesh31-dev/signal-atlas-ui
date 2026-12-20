@@ -2,13 +2,14 @@
 
 ![Metro Service Notice and Location Finder](docs/metro-controls.webp)
 
-This private kit pairs the approved Branch Stepper with two companions. The three controls share cobalt routing, light enamel, high-contrast navy type, and yellow reserved for meaningful state. Fictional stations and disruption copy are demo data, not feeds.
+Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yellow reserved for meaningful state. The first component release will ship when the [59-control inventory](docs/component-roadmap.md) is verified. Fictional stations and disruption copy are demo data, not feeds.
 
 | Component | What it does | Interaction |
 | --- | --- | --- |
 | Branch Stepper | Choose a path in a workflow | Drag and reverse the switch, use the keyboard, or tap Direct / Via approval. |
 | Service Notice | Tell visitors what is affected and how to continue | Open a line with a tap or Enter; the notice rolls down and draws its detour. Escape closes it and returns focus. |
 | Location Finder | Search a small directory and make a real selection | Filter by name, district, or code; use Arrow Down to reach results. Choose the map marker or matching result. Both reflect the same selection. |
+| Departure Board | Read scheduled and expected times and browse departure windows | Earlier/Later turn the board by one page. Delays and cancellations are labeled in text. |
 
 ## Use the components
 
@@ -57,4 +58,8 @@ The enclosure and platform photo are two independent original built-in image gen
 
 ## GitHub review
 
-The private repository’s Verify Metro workflow runs the browser checks and saves the playable HTML as a downloadable Actions artifact. This is not a public Pages deployment or an npm release.
+The Verify Metro workflow runs the browser checks and saves the playable HTML as a downloadable Actions artifact. The CI preview is not a tagged package release.
+
+## Departure Board
+
+Import `kit/departure-board/departure-board.js` and use `<atlas-departure-board page-size="4"></atlas-departure-board>`. Assign `departures` an array of records with string `id` and `destination`, integer `minute` (minutes from the service day's midnight), and optional `line`, `platform`, `estimatedMinute` or boolean `cancelled`. Up to 240 entries are accepted. The board is sorted by the posted schedule and marks estimates separately; inputs from 1440 onward are labeled next day. It never infers live status. User paging emits `departurepagechange` with one-based `page`, `previous`, `total`, and the visible record IDs. Programmatic updates reset paging silently.
