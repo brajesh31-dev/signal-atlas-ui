@@ -1,0 +1,5 @@
+__pycache__/
+proof/
+dist/
+Signal-Atlas-Metro-Interactive.html
+*.tgz
