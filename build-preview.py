@@ -2,14 +2,16 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder']
+components=['branch-stepper','service-notice','location-finder','departure-board']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
  ('02 / Service status','Open Harbor Line or Museum Spur to see the disruption and the alternative.',
   '<atlas-service-notice></atlas-service-notice>'),
  ('03 / Wayfinding','Search by station or district, then select from the list or the map.',
-  '<form><atlas-location-finder name="station"></atlas-location-finder></form>')
+  '<form><atlas-location-finder name="station"></atlas-location-finder></form>'),
+ ('04 / Departures','Browse earlier or later departures. The schedule is illustrative.',
+  '<atlas-departure-board></atlas-departure-board>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +27,7 @@ article>header p{font-size:.78rem;color:#314b70;text-align:right;line-height:1.2
 @media(max-width:30rem){article>header{display:block}article>header p{text-align:left;margin-top:.2rem}body{padding-inline:.7rem}}
 </style>
 <main>
-<mast-head><p class="overline">Interactive preview · Metro edition</p><h1>Signal Atlas</h1><p class="mast-note">Three controls for choosing a path, reading a disruption, and finding a place.</p></mast-head>
+<mast-head><p class="overline">Interactive preview · Metro edition</p><h1>Signal Atlas</h1><p class="mast-note">Metro controls for choosing a path, reading a disruption, finding a place, and checking departures.</p></mast-head>
 <div class="deck">
 '''
 for label,hint,component in markup:
