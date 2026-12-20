@@ -1,2 +1,60 @@
-# signal-atlas-ui
-Three interactive Metro-style web components: a reversible branch stepper, a service notice, and a location finder.
+# Signal Atlas · Metro controls
+
+![Metro Service Notice and Location Finder](docs/metro-controls.webp)
+
+This private kit pairs the approved Branch Stepper with two companions. The three controls share cobalt routing, light enamel, high-contrast navy type, and yellow reserved for meaningful state. Fictional stations and disruption copy are demo data, not feeds.
+
+| Component | What it does | Interaction |
+| --- | --- | --- |
+| Branch Stepper | Choose a path in a workflow | Drag and reverse the switch, use the keyboard, or tap Direct / Via approval. |
+| Service Notice | Tell visitors what is affected and how to continue | Open a line with a tap or Enter; the notice rolls down and draws its detour. Escape closes it and returns focus. |
+| Location Finder | Search a small directory and make a real selection | Filter by name, district, or code; use Arrow Down to reach results. Choose the map marker or matching result. Both reflect the same selection. |
+
+## Use the components
+
+Each component folder is standalone; keep its JavaScript and media together. Import its named module from your HTML. To see the separate demos, run `python -m http.server 8765 --directory kit` from this directory, then open the desired folder under `http://localhost:8765`. You can open the assembled interactive HTML directly without a server. It embeds the assets and has no network requests.
+
+```html
+<script type="module" src="./service-notice/service-notice.js"></script>
+<atlas-service-notice id="status"></atlas-service-notice>
+<script type="module">
+  document.querySelector('#status').notice = {
+    scope: 'Help center',
+    updated: 'Illustrative example',
+    services: [{ id:'email', code:'E', name:'Email', status:'degraded',
+      explanation:'Some replies are delayed.', alternative:'Use the support portal.' }]
+  };
+</script>
+```
+
+Service Notice accepts an array of at most 12 service records. Status may be `normal`, `degraded`, or `outage`. Affected rows with an explanation or alternative are disclosure buttons. The expanded ID is `activeService`; `servicechange` emits `{ service, previous }` on user changes. The detour diagram is a symbolic illustration; instructions are text.
+
+```html
+<script type="module" src="./location-finder/location-finder.js"></script>
+<form>
+  <atlas-location-finder name="pickup" id="pickup"></atlas-location-finder>
+</form>
+<script type="module">
+  const finder = document.querySelector('#pickup');
+  finder.locations = [
+    { id:'market', code:'01', name:'Market', area:'North Quarter',
+      detail:'North entrance', x:19, y:32 }
+  ];
+</script>
+```
+
+Location Finder accepts at most 30 records. For a real site, set `mapImage` to your map image and supply normalized `x` and `y` percentages aligned to that image. The supplied image scales to the frame. Coordinates are clamped to the interactive boundary; choose spread-out markers and keep the accessible list for dense layouts. `value` and FormData contain the selected ID. `locationchange` emits `{ id, previous }` on an actual user change, not on repeated selection or programmatic setters. Filtering preserves selection; resetting the form clears selection and search.
+
+## Motion, sound, and assets
+
+Notice rolls open over 320 ms, with its route trace delayed until the panel has started opening. Finder uses a short marker lift and a single locator ring. Effects are removed with reduced motion, and neither component automatically plays sound. Both provide a local mute control. Original synthetic sound cues are reproducible using `synthesize.py`.
+
+The enclosure and platform photo are two independent original built-in image generations converted to local WebP. Notice asset brief: soft-lit, off-white porcelain enamel cabinet with bevel and small fixtures; no lettering. Finder brief: empty station platform, ivory ceramics, saturated cobalt band, steel, and safety-yellow tactile paving; no text. The live route diagram and the interactive map are authored vectors, so all labels and selections are actual HTML.
+
+## Verification
+
+`python build-preview.py` rebuilds the self-contained review HTML. `python verify-companions.py` exercises it in Chromium at 320, 390, 820 and 1280 pixels. Install the Playwright Chromium browser with `python -m playwright install chromium`, or set `CHROMIUM` to an existing Chromium executable. Tests cover keyboard and touch, cancellation, synchronized state, FormData/reset, reduced motion, mute, and no external requests. The Branch Stepper's artwork, lever motion, reversal, and sound are preserved; Direct and Via approval also work by tap without dragging.
+
+## GitHub review
+
+The private repository’s Verify Metro workflow runs the browser checks and saves the playable HTML as a downloadable Actions artifact. This is not a public Pages deployment or an npm release.
