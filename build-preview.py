@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -35,7 +35,9 @@ markup=[
  ('15 / Walk access','Change the walking budget to see which stops are within reach.',
   '<atlas-walking-radius></atlas-walking-radius>'),
  ('16 / Signed exits','Choose an exit to see its bearing on the station plan.',
-  '<form><atlas-exit-compass name="exit" default-exit="pier"></atlas-exit-compass></form>')
+  '<form><atlas-exit-compass name="exit" default-exit="pier"></atlas-exit-compass></form>'),
+ ('17 / Station levels','Choose a level or filter for documented step-free features.',
+  '<atlas-level-selector></atlas-level-selector>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
