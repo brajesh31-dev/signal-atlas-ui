@@ -19,6 +19,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Origin and Destination | Choose and swap valid trip endpoints | Duplicate choices stay unavailable, and the form submits both IDs. |
 | Trip Time Selector | Set a journey time and depart-at or arrive-by intent | Choose a local date/time; the slip and form reflect the real selection. |
 | Service Calendar | Inspect planned service changes by date | Choose a day or browse months. Unknown service is distinct from no service. |
+| Time Zone Ticket | Compare one arrival in two station time zones | Choose the stations to see the local clocks, offsets and date rollover. |
 
 ## Use the components
 
