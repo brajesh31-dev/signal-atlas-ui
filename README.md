@@ -57,6 +57,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Delay Snapshot | Compare an estimate at a stop | Read the date and exact offset without guessing whether an estimate exists. |
 | Line Capacity Gauge | Read reported line utilization | Compare passenger counts and stated capacity, without implying seat availability. |
 | Peak Window Guide | Review recurring travel patterns | Compare weekday time bands without mistaking unlisted times for quiet periods. |
+| Connection Pair Matrix | Look up a station connection | Distinguish confirmed, unavailable, and unreported arrival-to-onward pairs. |
 
 ## Use the components
 
