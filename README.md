@@ -26,6 +26,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Step-Free Path | Inspect accessibility across the links of a route | See a reported closure, an unconfirmed link, or complete supplied coverage. |
 | Elevator Panel | Read elevator reports by floor pair | See which cars serve both levels and whether reports list them as available. |
 | Platform Gap Guide | Inspect reported boarding dimensions by door | See reported gap, signed step, and bridge availability without inferring safety. |
+| Carriage Crowding | Choose a carriage using reported occupancy | See crowding bands, missing reports, and cars unavailable for selection. |
 
 ## Use the components
 
