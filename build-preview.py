@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -43,7 +43,9 @@ markup=[
  ('19 / Elevator reports','Select a pair of levels to see which lifts serve both.',
   '<atlas-elevator-panel></atlas-elevator-panel>'),
  ('20 / Boarding gap','Compare reported horizontal gaps, vertical steps, and bridge availability by door.',
-  '<atlas-platform-gap-guide></atlas-platform-gap-guide>')
+  '<atlas-platform-gap-guide></atlas-platform-gap-guide>'),
+ ('21 / Occupancy','Compare reported occupancy and choose an available carriage.',
+  '<form><atlas-carriage-crowding name="carriage" default-value="front"></atlas-carriage-crowding></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
