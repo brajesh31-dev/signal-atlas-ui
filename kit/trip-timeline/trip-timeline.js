@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const pad=n=>String(n).padStart(2,'0');
 const time=n=>`${pad(Math.floor(n/60)%24)}:${pad(n%60)}${n>=1440?' +1 day':''}`;
 const minute=n=>Number.isInteger(n)&&n>=0&&n<2880;
@@ -54,7 +53,7 @@ li{position:relative;border-bottom:1px solid #cbd5e8}
 <div class="overview" hidden aria-hidden="true"><div class="track"><div class="elapsed"></div><span class="cursor"></span></div><div class="endpoints"><span></span><span></span></div></div>
 <p class="empty">No planned stops supplied.</p><ol class="list" aria-label="Planned itinerary"></ol>
 </section>`;
-  shadow.querySelector('header').style.setProperty('--route-photo',`url("${asset('./harbor-through-glass.webp')}")`);
+  shadow.querySelector('header').style.setProperty('--route-photo',`url("${new URL('./harbor-through-glass.webp', import.meta.url).href}")`);
   shadow.querySelector('.list').addEventListener('click',event=>{
    const button=event.target.closest('button.stop');if(button)this.#select(Number(button.dataset.index));
   });
