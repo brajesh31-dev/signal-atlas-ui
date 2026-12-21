@@ -79,7 +79,7 @@ footer{padding:.46rem 1.12rem .61rem;border-top:1px solid var(--edge);background
   const step=m?.stepMm==null?76:76-Math.min(25,Math.max(-19,m.stepMm*.19));
   const train=r.querySelector('.train');train.setAttribute('x',x);train.setAttribute('width',383-x);train.setAttribute('y',step);
   r.querySelector('.gap-line').setAttribute('d',m?.gapMm==null||!width?'':`M164 105 H${x} M164 101 V109 M${x} 101 V109`);
-  r.querySelector('.step-line').setAttribute('d',m?.stepMm==null||m.stepMm===0?'':`M${x+13} ${step} V76 M${x+9} ${step} H${x+17} M${x+9} 76 H${x+17}`);
+  r.querySelector('.step-line').setAttribute('d',m?.stepMm==null||m.stepMm===0?'':`M392 ${step} V76 M388 ${step} H396 M388 76 H396`);
   r.querySelector('.figure').style.opacity=m?.gapMm==null&&m?.stepMm==null?'0.56':'1';
   r.querySelector('.bridge').textContent=m?bridgeLabels[m.bridge]:'No door measurements supplied.';
  }
