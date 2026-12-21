@@ -28,6 +28,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Platform Gap Guide | Inspect reported boarding dimensions by door | See reported gap, signed step, and bridge availability without inferring safety. |
 | Carriage Crowding | Choose a carriage using reported occupancy | See crowding bands, missing reports, and cars unavailable for selection. |
 | Coach Seat Picker | Choose an available seat from a coach layout | Move through rows with arrow keys and submit a selected seat ID. |
+| Bike Space Picker | Choose an available storage spot that fits a bicycle | Switch equipment to see incompatible choices disappear from the form. |
 
 ## Use the components
 
