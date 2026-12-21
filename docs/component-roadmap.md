@@ -62,7 +62,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 54 | Observation Checklist | Capture maintenance observations against an editable checklist | Standalone and browser tested |
 | 55 | Track Work Calendar | Navigate scheduled closures along a maintenance date range | Standalone and browser tested |
 | 56 | Wayfinding Sign Builder | Compose a legible direction sign with an arrow and destination | Standalone and browser tested |
-| 57 | Service Legend | Toggle meaningful map layers with explicit legend semantics | Planned |
+| 57 | Service Legend | Toggle meaningful map layers with explicit legend semantics | Standalone and browser tested |
 | 58 | Journey Export | Export the given trip as local, portable structured data | Planned |
 | 59 | Network Index | Browse routes in a lettered index while retaining meaningful back navigation | Planned |
 
