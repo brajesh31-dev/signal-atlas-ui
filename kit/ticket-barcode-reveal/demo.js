@@ -1,0 +1,4 @@
+document.querySelector('atlas-ticket-barcode-reveal').ticket={
+  identifier:'DEMO1846',label:'Fictional demonstration barcode',
+  modules:'1101001000010110001000100011010001011101100010001110110101110111101100111001010111000110110010011101100011101011'
+};
