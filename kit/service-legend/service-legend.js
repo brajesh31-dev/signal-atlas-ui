@@ -73,7 +73,8 @@ class AtlasServiceLegend extends HTMLElement{
     const g=node('g',{'data-layer':id,class:'visible'});
     if(id!=='transfer')g.append(node('path',{d,class:id}));
     else for(const [cx,cy] of [[53,89],[78,57],[113,46]])g.append(node('circle',{cx,cy,r:5,class:id}));
-    this.#svg.append(g);
+    const next=[...this.#svg.children].find(n=>layers.findIndex(r=>r[0]===n.dataset.layer)>layers.findIndex(r=>r[0]===id));
+    this.#svg.insertBefore(g,next||null);
   }
   this.#status.textContent=this.value.length?'Showing '+layers.filter(r=>this.#visible.has(r[0])).map(r=>r[1].toLowerCase()).join(', ')+'.':'No map layers shown.';
  }
