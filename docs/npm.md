@@ -49,6 +49,7 @@ These registry commands are the planned names. They become usable once the owner
 | Lost Item Report | `npm i @brajesh31-dev/atlas-lost-item-report` |
 | Service Feedback | `npm i @brajesh31-dev/atlas-service-feedback` |
 | Assisted Travel Request | `npm i @brajesh31-dev/atlas-assisted-travel-request` |
+| Local Resource Sheet | `npm i @brajesh31-dev/atlas-local-resource-sheet` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
