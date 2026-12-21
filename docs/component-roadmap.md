@@ -52,7 +52,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 44 | Service Feedback | Select a concrete problem and draft structured feedback | Standalone and browser tested |
 | 45 | Assisted Travel Request | Enter requested assistance with explicit privacy and intent | Standalone and browser tested |
 | 46 | Local Resource Sheet | Open accessible station service links in an organized sheet | Standalone and browser tested |
-| 47 | Disruption Digest | Read a chronology of confirmed incident updates for one line | Planned |
+| 47 | Disruption Digest | Read a chronology of confirmed incident updates for one line | Standalone and browser tested |
 | 48 | Reroute Selector | Choose a replacement itinerary under a disruption constraint | Planned |
 | 49 | Delay Snapshot | Read the scheduled-versus-estimated time difference and freshness | Planned |
 | 50 | Line Capacity Gauge | Inspect capacity bands and thresholds for a selected departure | Planned |
