@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -87,7 +87,9 @@ markup=[
  ('41 / Station bookmark rack','File shortcuts to the stations you visit most.',
   '<atlas-station-bookmark></atlas-station-bookmark>'),
  ('42 / Recent journey history','Find a journey and reuse its route without copying its old departure.',
-  '<atlas-recent-journey-history></atlas-recent-journey-history>')
+  '<atlas-recent-journey-history></atlas-recent-journey-history>'),
+ ('43 / Lost item intake','Describe the item and review a draft before passing it to your site.',
+  '<atlas-lost-item-report></atlas-lost-item-report>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
