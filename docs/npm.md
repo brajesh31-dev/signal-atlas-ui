@@ -12,6 +12,7 @@ These registry commands are the planned names. They become usable once the owner
 | Fare Cap Meter | `npm i @brajesh31-dev/atlas-fare-cap-meter` |
 | Transfer Clock | `npm i @brajesh31-dev/atlas-transfer-clock` |
 | Trip Timeline | `npm i @brajesh31-dev/atlas-trip-timeline` |
+| Route Compare | `npm i @brajesh31-dev/atlas-route-compare` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
