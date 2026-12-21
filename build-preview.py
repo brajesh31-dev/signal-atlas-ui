@@ -64,6 +64,8 @@ for name in components:
   if p.suffix not in ('.webp','.wav'):continue
   mime={'webp':'image/webp','wav':'audio/wav'}[p.suffix[1:]]
   data='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
+  literal = "new URL('./"+p.name+"', import.meta.url).href"
+  js=js.replace(literal, "'"+data+"'")
   js=js.replace("'./"+p.name+"'", "'"+data+"'")
  js=re.sub(r"const (art|asset)\s*=.*?import\.meta\.url\)\.href;",r"const \1 = name => name;",js,count=1)
  js=re.sub(r'\bexport class\b','class',js)
