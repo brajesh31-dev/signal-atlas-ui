@@ -17,6 +17,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Route Compare | Compare the same routes by time, fare, or transfers | Select a metric to see its shared scale and exact difference. |
 | Stop Sequence Editor | Reorder planned stops | Drag a numbered handle or use the arrows. The form saves the actual order. |
 | Origin and Destination | Choose and swap valid trip endpoints | Duplicate choices stay unavailable, and the form submits both IDs. |
+| Trip Time Selector | Set a journey time and depart-at or arrive-by intent | Choose a local date/time; the slip and form reflect the real selection. |
 
 ## Use the components
 
