@@ -21,7 +21,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 13 | Service Calendar | Browse days with known service patterns and exceptions | Standalone and browser tested |
 | 14 | Time Zone Ticket | Convert a selected local arrival to a second station time zone | Standalone and browser tested |
 | 15 | Walking Radius | Filter reachable stops by maximum walking duration | Standalone and browser tested |
-| 16 | Exit Compass | Choose a signed station exit by bearing and destination | Planned |
+| 16 | Exit Compass | Choose a signed station exit by bearing and destination | Standalone and browser tested |
 | 17 | Level Selector | Switch between station floor plans and accessible routes | Planned |
 | 18 | Step-Free Path | Inspect a continuous step-free route and identify the blocking link | Planned |
 | 19 | Elevator Panel | Read the operating status of station elevators by floor pair | Planned |
