@@ -31,6 +31,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Bike Space Picker | Choose an available storage spot that fits a bicycle | Switch equipment to see incompatible choices disappear from the form. |
 | Station Amenities | Filter station features by schedule and access | Expand a result for its location, listed hours, and step-free information. |
 | Locker Bay | Select an available locker at or above a minimum size | Fit status, keyboard navigation, and a real form value. |
+| Pickup Window | Select a staffed pickup window by local date | Full, closed, and unconfirmed windows stay unavailable. |
 
 ## Use the components
 
