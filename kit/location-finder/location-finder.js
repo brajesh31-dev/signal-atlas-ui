@@ -5,7 +5,7 @@ const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export class AtlasLocationFinder extends HTMLElement {
   static formAssociated=true;
-  #internals; #items=[]; #value=''; #disabled=false; #audio;
+  #internals; #items=[]; #value=''; #disabled=false; #audio; #resize;
   constructor(){
     super();this.#internals=this.attachInternals();
     const r=this.attachShadow({mode:'open'});
@@ -52,9 +52,55 @@ input{color:#112752;font:inherit;width:100%;min-width:0;min-height:2.75rem;paddi
 :focus-visible{outline:3px solid var(--route);outline-offset:-2px}
 @container(max-width:34rem){.layout{grid-template-columns:minmax(0,1fr)}.map{border-right:0;border-bottom:1px solid var(--edge);min-height:12rem;aspect-ratio:1.78}.panel,header,.ticket-copy{padding-inline:.78rem}.code{display:none}.ticket{grid-template-columns:minmax(0,1fr) 5.4rem}}
 @media(prefers-reduced-motion:reduce){.locator span{transition:none}.locator.placed span::after{animation:none;display:none}}
+
+/* Survey Desk: the search, map and selected place share one readout. */
+.board{border:1px solid #9ba9bb;border-top:.48rem solid #163465;border-radius:3px;overflow:hidden;box-shadow:0 .8rem 1.95rem #17355921;background:#fcfbf6}
+header{background:#fcfbf6;padding:1.05rem 1.25rem .95rem;border-color:#acb9c9}
+header .micro{color:#294977;letter-spacing:.15em}
+h2{font:800 clamp(1.65rem,7cqw,2.75rem)/1.03 system-ui;letter-spacing:-.067em}
+.sub{margin-top:.32rem;color:#435571;font-size:.81rem}
+.layout{display:flex;flex-direction:column;background:#fbfaf3}
+.panel{display:contents}
+.search-deck{padding:.75rem 1.25rem;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.65rem;border-bottom:1px solid #acb9c9}
+.search-label{color:#2c4670;margin-bottom:.25rem}
+.search-row{gap:.2rem}
+.search-row input{background:#fffcf4;border:1px solid #7f93ae}
+.clear{border-color:#7f93ae;background:#f7f5e8}
+.reading{min-width:5.8rem;align-self:end;min-height:2.75rem;display:grid;align-content:center;justify-items:end;text-align:right;line-height:1.1;gap:.2rem;color:#42567a}
+.reading b{font:740 1.14rem/1 ui-monospace,monospace;color:#183868}
+.map{isolation:isolate;border-right:0;border-bottom:1px solid #95a7bb;height:clamp(15rem,55cqw,22rem);min-height:0;aspect-ratio:auto;order:1;background:#eee8d8;container-type:normal;overflow:hidden}
+.map-image{opacity:1}.map-label{z-index:3;bottom:.6rem;left:.62rem;right:auto;color:#173565;background:#fffdf1;border:1px solid #7c90ab;padding:.25rem .38rem;letter-spacing:.07em}
+.grid-label{pointer-events:none;z-index:3;position:absolute;top:.6rem;right:.62rem;color:#173565;background:#fffdf1;padding:.18rem .28rem;border:1px solid #7c90ab;font:750 .66rem var(--mono)}
+.match-layer{z-index:1}.markers{z-index:2}
+.map .match-layer{pointer-events:none}
+.locator{touch-action:manipulation}
+.locator span{border-radius:4px 4px 4px 0;transform:rotate(-6deg);background:#15386d;width:1.85rem;height:1.67rem;box-shadow:0 .17rem .18rem #17345d74}
+.locator[aria-pressed=true] span{background:#ffe272;border-color:#132c58;transform:translateY(-.12rem) rotate(0deg);box-shadow:0 0 0 1px #fff7ce}
+.locator.placed span::after{display:none}
+.lens{position:absolute;z-index:1;left:var(--aim-x,50%);top:var(--aim-y,50%);width:clamp(4.3rem,17cqw,7.3rem);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #163465;border-radius:100%;box-shadow:0 0 0 3px #fff9df,0 .32rem .85rem #182e5459,inset 0 0 0 .22rem #fade72;pointer-events:none;overflow:hidden;opacity:0;transition:left .34s cubic-bezier(.21,.72,.21,1),top .34s cubic-bezier(.21,.72,.21,1),opacity .16s ease-out;background:#f6f0d9}
+.lens.has-location{opacity:1}
+.lens::before{content:"";position:absolute;inset:0;background-image:var(--art);background-size:var(--lens-size);background-position:var(--lens-position);background-repeat:no-repeat;opacity:.93}
+.lens::after{content:"";position:absolute;inset:.38rem;border:1px dashed #244977;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#244977 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#244977 50%,transparent calc(50% + .5px));opacity:.67}
+.match-ring{fill:#f9db6740;stroke:#173e83;stroke-width:.5;vector-effect:non-scaling-stroke;stroke-dasharray:2 2}
+.map-list{order:2;border-bottom:1px solid #aab8c8;background:#fcfbf6;min-width:0}
+.results{margin:0;max-height:9.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.results li{border-bottom:1px solid #d3dae1}
+.results li+li{border-top:0}.results li:nth-child(odd){border-right:1px solid #c4ceda}
+.choice{padding:.36rem .65rem;min-height:3.05rem}
+.choice:focus-visible{outline-offset:-3px}
+.empty{padding:.65rem .9rem}
+.ticket{display:block;background:#fffdf4;border-top:0;min-height:4.8rem}
+.ticket-copy{padding:.65rem 1.25rem .75rem;border-left:.38rem solid #184278}
+.ticket strong{font-size:1.03rem}
+.ticket .micro{color:#385479}
+.ticket[data-picked=true] .ticket-copy{border-left-color:#d5a221}
+.ticket-image{display:none}
+@container(max-width:31rem){.search-deck,header,.ticket-copy{padding-inline:.72rem}.search-deck{gap:.28rem}.reading{min-width:4.15rem;font-size:.57rem}.map{height:14.1rem}.choice{padding-inline:.42rem;gap:.32rem}.choice i{min-width:1.27rem}.choice b{font-size:.78rem}.choice small{font-size:.7rem}}
+@container(max-width:20rem){.results{grid-template-columns:1fr}.results li:nth-child(odd){border-right:0}.map{height:13rem}}
+@media(prefers-reduced-motion:reduce){.lens{transition:none}.locator span{transition:none}}
 </style>
 <section class="board" aria-labelledby="finder-title">
-<header><div><div class="micro">Signal Atlas · 03</div><h2 id="finder-title">Location finder</h2></div><div class="tools"><button type="button" class="sound" aria-label="Location finder sound" aria-pressed="true">Sound on</button><span class="code" aria-hidden="true">LF</span></div></header>
+<header><div><div class="micro">Signal Atlas · 03 / Survey Desk</div><h2 id="finder-title">Location finder</h2><p class="sub">Harbor district index</p></div><div class="tools"><button type="button" class="sound" aria-label="Location finder sound" aria-pressed="true">Sound on</button><span class="code" aria-hidden="true">LF</span></div></header>
 <div class="layout">
 <div class="map">
 <svg class="diagram" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
@@ -64,17 +110,17 @@ input{color:#112752;font:inherit;width:100%;min-width:0;min-height:2.75rem;paddi
 <path class="streets" d="M0 96h360M171 0v207M101 0v184M242 0v191M20 19h302M12 163h289M320 5v94l-20 47-32 41-38 22"/>
 <path class="network" d="M0 77h68l25 32h110l57 54h45l55-29"/><path class="network alt" d="M167 0v72l41 37h112l40-32"/>
 </svg>
-<img class="map-image" alt="" hidden><div class="markers" role="group" aria-label="Locations on map"></div><span class="map-label" aria-hidden="true">Schematic map</span>
+<img class="map-image" alt="" hidden><svg class="match-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="lens" aria-hidden="true"></div><div class="markers" role="group" aria-label="Locations on map"></div><span class="map-label" aria-hidden="true">Illustrative map · N ↑</span><span class="grid-label" aria-hidden="true">GRID</span>
 </div>
 <div class="panel">
-<label class="search-label micro" for="atlas-query">Filter locations</label>
+<div class="search-deck"><div><label class="search-label micro" for="atlas-query">Filter locations</label>
 <div class="search-row"><input id="atlas-query" type="search" placeholder="Name or district" autocomplete="off"><button class="clear" type="button" aria-label="Clear search" disabled>×</button></div>
-<ul class="results" aria-label="Matching locations"></ul><p class="empty" hidden>No locations match your search.</p>
+</div><div class="reading micro"><b>00</b><span>Matches</span></div></div><div class="map-list"><ul class="results" aria-label="Matching locations"></ul><p class="empty" hidden>No locations match your search.</p></div>
 </div></div>
-<div class="ticket"><div class="ticket-copy" role="status"><div class="micro"></div><strong></strong><p></p></div><img class="ticket-image" alt=""></div>
+<div class="ticket"><div class="ticket-copy" role="status"><div class="micro"></div><strong></strong><p></p></div></div>
 </section>`;
     this.#audio=new Audio(asset('./finder-fix.wav'));this.#audio.preload='auto';this.#audio.volume=.43;
-    r.querySelector('.ticket-image').src=asset('./platform-study.webp');
+    this.#resize = new ResizeObserver(()=>this.#aim(this.#items.find(x=>x.id===this.#value)));
     r.querySelector('.sound').addEventListener('click',e=>{
       const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
       b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sound on':'Sound off';if(!on)this.#audio.pause();
@@ -88,13 +134,34 @@ input{color:#112752;font:inherit;width:100%;min-width:0;min-height:2.75rem;paddi
     });
     r.querySelector('.clear').addEventListener('click',()=>this.#clear());
   }
-  connectedCallback(){this.#render();}
+  connectedCallback(){
+    if(this.hasAttribute('survey-demo'))this.mapImage=asset('./harbor-survey.webp');
+    this.#resize.observe(this.shadowRoot.querySelector('.map'));this.#render();
+  }
+  disconnectedCallback(){this.#resize.disconnect();}
+  #aim(selected){
+    const r=this.shadowRoot, map=r.querySelector('.map'), lens=r.querySelector('.lens');
+    const visible=selected&& ![...r.querySelectorAll('.locator')].find(n=>n.dataset.id===selected.id)?.hidden;
+    lens.classList.toggle('has-location',Boolean(visible));
+    r.querySelector('.grid-label').textContent=visible?'PIN '+selected.code:'GRID';
+    if(!visible)return;
+    lens.style.setProperty('--aim-x',selected.x+'%');lens.style.setProperty('--aim-y',selected.y+'%');
+    const scale=2.05,w=map.clientWidth*scale,h=map.clientHeight*scale,k=lens.clientWidth/2;
+    lens.style.setProperty('--lens-size',w+'px '+h+'px');
+    lens.style.setProperty('--lens-position',(k-w*selected.x/100)+'px '+(k-h*selected.y/100)+'px');
+  }
   get value(){return this.#value;}
   set value(id){const next=String(id??'');this.#value=this.#items.some(x=>x.id===next)?next:'';this.#sync();}
   set mapImage(url){
     const r=this.shadowRoot,img=r.querySelector('.map-image');
     if(url){img.src=String(url);img.hidden=false;}else{img.removeAttribute('src');img.hidden=true;}
     r.querySelector('.diagram').hidden=Boolean(url);
+    const lens=r.querySelector('.lens');
+    lens.style.removeProperty('--art');
+    if(url){
+      // Assign the calculated image URL as a quoted value, never as markup.
+      lens.style.setProperty('--art','url('+JSON.stringify(img.src)+')');
+    }
   }
   set locations(value){
     const seen=new Set();
@@ -124,10 +191,18 @@ input{color:#112752;font:inherit;width:100%;min-width:0;min-height:2.75rem;paddi
   }
   #filter(){
     const r=this.shadowRoot,query=key(r.querySelector('input').value.trim()), terms=query.split(/\s+/).filter(Boolean);
-    const visible=new Set(this.#items.filter(x=>terms.every(term=>key(x.code+' '+x.name+' '+x.area).includes(term))).map(x=>x.id));
+    const visible=new Set(this.#items.filter(x=>terms.every(term=>key(x.code+' '+x.name+' '+x.area+' '+x.detail).includes(term))).map(x=>x.id));
     for(const option of r.querySelectorAll('[data-result]'))option.hidden=!visible.has(option.dataset.result);
     r.querySelector('.empty').hidden=!!visible.size;
     r.querySelector('.empty').textContent=this.#items.length?'No locations match your search.':'No locations provided.';
+    const ink=r.querySelector('.match-layer');
+    ink.replaceChildren();
+    if(query && visible.size){
+      for(const point of this.#items.filter(x=>visible.has(x.id))){
+        const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+        ring.setAttribute('cx',point.x);ring.setAttribute('cy',point.y);ring.setAttribute('rx','5');ring.setAttribute('ry','7');ring.setAttribute('class','match-ring');ink.append(ring);
+      }
+    }
     this.#sync(visible.size);
   }
   #sync(count){
@@ -139,7 +214,12 @@ input{color:#112752;font:inherit;width:100%;min-width:0;min-height:2.75rem;paddi
     r.querySelector('.clear').disabled=this.#disabled||!field.value;
     this.#internals.setFormValue(this.#disabled?null:selected?.id??null);
     count??=r.querySelectorAll('.results li:not([hidden])').length;
-    r.querySelector('.ticket .micro').textContent=selected?'Selected location':`${count} ${count===1?'result':'results'}`;
+    const hidden=selected&&[...r.querySelectorAll('.locator')].some(n=>n.dataset.id===selected.id&&n.hidden);
+    r.querySelector('.reading b').textContent=String(count).padStart(2,'0');
+    r.querySelector('.reading span').textContent=count===1?'Match':'Matches';
+    r.querySelector('.ticket').dataset.picked=String(Boolean(selected));
+    r.querySelector('.ticket .micro').textContent=selected?(hidden?'Selected · outside search':'Entrance notes · '+selected.code):`${count} ${count===1?'result':'results'}`;
+    this.#aim(selected);
     r.querySelector('.ticket strong').textContent=selected?selected.name:'Choose a location';
     r.querySelector('.ticket p').textContent=selected?selected.detail||selected.area:'Search the list or select a map marker.';
   }
