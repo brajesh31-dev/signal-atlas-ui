@@ -35,6 +35,11 @@ jobs:
         run: |
           python3 tools/pack-npm.py --version 1.0.0-ci --output "${RUNNER_TEMP}/atlas-npm"
           python3 tools/verify-npm.py --dist "${RUNNER_TEMP}/atlas-npm"
+      - name: Verify packaged media after a Vite production build
+        if: matrix.group == 0
+        run: |
+          npm ci --prefix tools/vite-fixture --ignore-scripts --no-audit --no-fund
+          python3 tools/verify-vite-consumer.py --dist "${RUNNER_TEMP}/atlas-npm" --vite tools/vite-fixture/node_modules/vite/bin/vite.js
       - name: Retain the offline preview
         if: matrix.group == 0
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
