@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const number=(n,fallback=50)=>n!==null&&n!==''&&Number.isFinite(Number(n))?Number(n):fallback;
 const coord=n=>Math.max(9,Math.min(91,number(n)));
 const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -119,7 +118,7 @@ h2{font:800 clamp(1.65rem,7cqw,2.75rem)/1.03 system-ui;letter-spacing:-.067em}
 </div></div>
 <div class="ticket"><div class="ticket-copy" role="status"><div class="micro"></div><strong></strong><p></p></div></div>
 </section>`;
-    this.#audio=new Audio(asset('./finder-fix.wav'));this.#audio.preload='auto';this.#audio.volume=.43;
+    this.#audio=new Audio(new URL('./finder-fix.wav', import.meta.url).href);this.#audio.preload='auto';this.#audio.volume=.43;
     this.#resize = new ResizeObserver(()=>this.#aim(this.#items.find(x=>x.id===this.#value)));
     r.querySelector('.sound').addEventListener('click',e=>{
       const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
@@ -135,7 +134,7 @@ h2{font:800 clamp(1.65rem,7cqw,2.75rem)/1.03 system-ui;letter-spacing:-.067em}
     r.querySelector('.clear').addEventListener('click',()=>this.#clear());
   }
   connectedCallback(){
-    if(this.hasAttribute('survey-demo'))this.mapImage=asset('./harbor-survey.webp');
+    if(this.hasAttribute('survey-demo'))this.mapImage=new URL('./harbor-survey.webp', import.meta.url).href;
     this.#resize.observe(this.shadowRoot.querySelector('.map'));this.#render();
   }
   disconnectedCallback(){this.#resize.disconnect();}
