@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const limits={departure:60,walk:60,buffer:30};
 const keys=Object.keys(limits);
 const valid=(value,max)=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<=max;
@@ -60,7 +59,7 @@ footer{padding:.63rem 1.25rem .77rem;border-top:1px solid var(--line);background
  </div>
  <footer role="status" aria-atomic="true"><p class="result"></p><p class="formula"></p></footer>
 </article>`;
-  root.querySelector('.dial').src=asset('./transfer-dial.webp');
+  root.querySelector('.dial').src=new URL('./transfer-dial.webp', import.meta.url).href;
   root.querySelector('.fields').addEventListener('input',()=>this.#paint());
   root.querySelector('.fields').addEventListener('change',()=>{
     const summary=this.summary;
