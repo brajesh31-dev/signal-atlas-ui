@@ -49,7 +49,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 41 | Station Bookmark | Save and restore preferred stations in the caller’s data | Standalone and browser tested |
 | 42 | Recent Journey History | Browse recent journeys and reuse one as a new draft | Standalone and browser tested |
 | 43 | Lost Item Report | Capture a lost-property description with relevant vehicle fields | Standalone and browser tested |
-| 44 | Service Feedback | Select a concrete problem and draft structured feedback | Planned |
+| 44 | Service Feedback | Select a concrete problem and draft structured feedback | Standalone and browser tested |
 | 45 | Assisted Travel Request | Enter requested assistance with explicit privacy and intent | Planned |
 | 46 | Local Resource Sheet | Open accessible station service links in an organized sheet | Planned |
 | 47 | Disruption Digest | Read a chronology of confirmed incident updates for one line | Planned |
