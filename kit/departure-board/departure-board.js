@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const MAX_TIME=1799;
 const timeLabel=n=>`${String(Math.floor(n%1440/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 const windowLabel = n => timeLabel(n) + (n >= 1440 ? ' +1 day' : '');
@@ -75,9 +74,9 @@ nav{display:flex;gap:.28rem}.turn{min-height:2.75rem;min-width:2.75rem;padding:.
 <div class="inset"><table aria-label="Departure schedule"><colgroup><col class="timecol"><col><col class="platformcol"></colgroup><thead><tr><th scope="col">Time</th><th scope="col">Destination</th><th scope="col">Platform</th></tr></thead><tbody></tbody></table><p class="empty" hidden>No departures have been provided.</p></div>
 <footer><p class="label range" role="status"></p><nav aria-label="Schedule windows"><button type="button" class="turn prev">← Earlier</button><button type="button" class="turn next">Later →</button></nav></footer>
 </section>`;
-  this.#sound=s.querySelector('.sound');this.#audio=new Audio(asset('./flap-turn.wav'));this.#audio.preload='auto';this.#audio.volume=.43;
-  s.querySelector('.inset').style.setProperty('--board-photo',`url("${asset('./split-flap-plate.webp')}")`);
-  s.querySelector('header').style.setProperty('--station-photo',`url("${asset('./flap-cabinet.webp')}")`);
+  this.#sound=s.querySelector('.sound');this.#audio=new Audio(new URL('./flap-turn.wav', import.meta.url).href);this.#audio.preload='auto';this.#audio.volume=.43;
+  s.querySelector('.inset').style.setProperty('--board-photo',`url("${new URL('./split-flap-plate.webp', import.meta.url).href}")`);
+  s.querySelector('header').style.setProperty('--station-photo',`url("${new URL('./flap-cabinet.webp', import.meta.url).href}")`);
   s.querySelector('.window').addEventListener('change', event=>this.#go(Number(event.target.value)));
   this.#sound.addEventListener('click',()=>{
    const on=this.#sound.getAttribute('aria-pressed')!=='true';
