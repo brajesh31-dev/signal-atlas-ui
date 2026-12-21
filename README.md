@@ -40,6 +40,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Refund Estimator | Preview a policy-based refund | Choose eligible tickets and inspect the rate, fee, and resulting estimate. |
 | Saved Ticket Tray | Organize supplied tickets | Filter and sort the stubs, then open one in the inspection panel. |
 | Ticket Barcode Reveal | Present a supplied linear barcode | Open the reader and select the matching text identifier. |
+| Reservation Summary | Review a proposed itinerary | Change an alternate service and resolve station or timing conflicts. |
 
 ## Use the components
 
