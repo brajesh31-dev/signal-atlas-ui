@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector','delay-snapshot','line-capacity-gauge','peak-window-guide']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector','delay-snapshot','line-capacity-gauge','peak-window-guide','connection-pair-matrix']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -105,7 +105,9 @@ markup=[
  ('50 / Line capacity gauge','Read reported totals against capacity for one window.',
   '<atlas-line-capacity-gauge></atlas-line-capacity-gauge>'),
  ('51 / Peak window guide','Check recurring travel patterns, keeping missing periods distinct.',
-  '<atlas-peak-window-guide></atlas-peak-window-guide>')
+  '<atlas-peak-window-guide></atlas-peak-window-guide>'),
+ ('52 / Connection pair matrix','Look up a reported arrival-to-onward connection.',
+  '<atlas-connection-pair-matrix></atlas-connection-pair-matrix>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
