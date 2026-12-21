@@ -1,5 +1,6 @@
 const asset=name=>new URL(name,import.meta.url).href;
-const plate=asset('./platform-deck.webp');
+const plate=asset('./boarding-edge.webp');
+const zones={rear:{name:'Rear',position:'16.67%'},middle:{name:'Middle',position:'50%'},front:{name:'Front',position:'83.33%'}};
 const element=(tag,klass,value)=>{const out=document.createElement(tag);if(klass)out.className=klass;if(value!==undefined)out.textContent=value;return out;};
 
 export class AtlasPlatformSelector extends HTMLElement {
@@ -18,7 +19,20 @@ header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;p
 h2,p{margin:0}h2{margin-top:.3rem;font:780 clamp(1.65rem,6vw,2.8rem)/.98 system-ui;letter-spacing:-.07em}
 .tag{background:var(--route);color:#fff;font:770 .73rem/1 var(--mono);padding:.42rem .46rem;border-radius:.22rem}
 .micro{font:700 .68rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.10em;color:var(--mute)}
-.scene{padding:.82rem 1.35rem 1rem;background:#e6eef9;background-image:linear-gradient(#dce7f1b8,#dce7f1b8),var(--photo);background-size:cover;background-position:50% 46%;border-bottom:1px solid #a6b8d2}
+.scene{padding:.82rem 1.35rem 1rem;background:#f4f7fb;border-bottom:1px solid #a6b8d2}
+.guide{margin:0;background:#f1f5fa;border-bottom:1px solid #91abd2}
+.photo{height:clamp(5.5rem,19cqi,8rem);background:var(--photo) center/cover,#dde8f4}
+.zone-deck{position:relative;padding-top:.62rem;background:#ecf2fa;isolation:isolate}
+.zone-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:750 .67rem/1 var(--mono);color:#25395e;text-transform:uppercase;letter-spacing:.09em}
+.zone-strip span{padding:.57rem .19rem;text-align:center;border-right:1px solid #a9bbd4;border-top:1px solid #a9bbd4}
+.zone-strip span:last-child{border-right:0}
+.zone-strip .destination{background:#fff1c0;color:#293b59}
+.carriage-marker{position:absolute;inset:.14rem auto auto var(--boarding-pos,50%);width:.85rem;height:.52rem;
+ transform:translateX(-50%) scale(.86);background:#264a9a;clip-path:polygon(0 0,100% 0,50% 100%);
+ opacity:0;transition:left .34s cubic-bezier(.22,.75,.27,1),opacity .16s,transform .34s}
+.guide[data-boarding] .carriage-marker{transform:translateX(-50%) scale(1);opacity:1}
+.track:has(:checked) .track-choice{letter-spacing:.02em}
+.zone-note{padding:.35rem .75rem .42rem;color:#42547b;background:#f9fbff;font-size:.74rem;border-top:1px solid #c7d4e6}
 fieldset{min-width:0;margin:0;padding:0;border:0}legend{padding:0 .4rem .35rem 0}
 .track-list{display:grid;gap:.66rem}
 .track{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 1.25rem;align-items:center;gap:.45rem;padding:.35rem .66rem;min-height:3.2rem;color:#112752;background:#f5f9ffeb;border:1px solid #93a9ca;border-bottom:.17rem solid #a6bbd9;cursor:pointer;overflow:hidden}
@@ -34,14 +48,21 @@ fieldset{min-width:0;margin:0;padding:0;border:0}legend{padding:0 .4rem .35rem 0
 footer{padding:.74rem 1.35rem;line-height:1.3}
 .summary{font-weight:740}.detail{font-size:.83rem;color:var(--mute);margin-top:.17rem;overflow-wrap:anywhere}
 @container(max-width:30rem){header,.scene,footer{padding-inline:.78rem}.tag{display:none}}
-@media(prefers-reduced-motion:reduce){.track::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.track::after,.carriage-marker{transition:none}}
 </style>
 <section class="board" aria-labelledby="platform-title">
 <header><div><div class="micro">Signal Atlas · 05</div><h2 id="platform-title">Platform selector</h2></div><span class="tag" aria-hidden="true">PF</span></header>
+<figure class="guide">
+ <div class="photo" aria-hidden="true"></div>
+ <div class="zone-deck" aria-hidden="true"><span class="carriage-marker"></span>
+  <div class="zone-strip"><span data-zone="rear">Rear</span><span data-zone="middle">Middle</span><span data-zone="front">Front →</span></div>
+ </div>
+ <figcaption class="zone-note">Boarding zones are schematic. Choose a platform for guidance.</figcaption>
+</figure>
 <div class="scene"><fieldset><legend class="micro">Available platforms</legend><div class="track-list"></div></fieldset></div>
 <footer role="status"><p class="summary"></p><p class="detail"></p></footer>
 </section>`;
-  root.querySelector('.scene').style.setProperty('--photo',`url("${plate}")`);
+  root.querySelector('.photo').style.setProperty('--photo',`url("${plate}")`);
   root.querySelector('.track-list').addEventListener('change',e=>{
    if(e.target?.localName!=='input'||e.target.type!=='radio'||this.#disabled)return;
    const next=e.target.value, previous=this.#value;
@@ -66,7 +87,7 @@ footer{padding:.74rem 1.35rem;line-height:1.3}
   this.#list=(Array.isArray(records)?records:[]).slice(0,8).flatMap(p=>{
    if(!p||typeof p.id!=='string'||!p.id.trim()||seen.has(p.id))return [];
    seen.add(p.id);
-   return [{id:p.id,code:String(p.code??p.id),label:String(p.label??'Platform'),guidance:String(p.guidance??''),closed:p.closed===true}];
+   return [{id:p.id,code:String(p.code??p.id),label:String(p.label??'Platform'),guidance:String(p.guidance??''),boarding:typeof p.boarding==='string'&&Object.hasOwn(zones,p.boarding)?p.boarding:null,closed:p.closed===true}];
   });
   if(!this.#touched&&!this.#value)this.value=this.getAttribute('default-value');
   else this.value=this.#value;
@@ -75,7 +96,7 @@ footer{padding:.74rem 1.35rem;line-height:1.3}
   for(const p of this.#list){
    const label=element('label','track'), content=element('span'), input=document.createElement('input');
    input.type='radio';input.name='platform';input.value=p.id;
-   content.append(element('b','',p.code),element('span','',p.label+(p.closed?' · Closed':'')));
+   content.append(element('b','',p.code),element('span','track-choice',p.label+(p.closed?' · Closed':'')));
    label.append(content,input);list.append(label);
   }
   this.#sync();
@@ -93,6 +114,11 @@ footer{padding:.74rem 1.35rem;line-height:1.3}
   this.#internals.setFormValue(this.#disabled?null:selected?.id??null);
   const available=this.#list.some(p=>!p.closed),required=this.hasAttribute('required');
   this.#internals.setValidity(!this.#disabled&&required&&!selected?{valueMissing:true}:{},!this.#disabled&&required&&!selected?'Choose an available platform.':'',root.querySelector('input:not(:disabled)')??undefined);
+  const guide=root.querySelector('.guide'), position=selected?.boarding, zone=zones[position];
+  if(zone){ guide.dataset.boarding=position; guide.style.setProperty('--boarding-pos',zone.position); }
+  else { delete guide.dataset.boarding; }
+  for(const slot of guide.querySelectorAll('[data-zone]'))slot.classList.toggle('destination',slot.dataset.zone===position);
+  guide.querySelector('.zone-note').textContent=zone?`${zone.name} boarding zone · ${selected.label}`:selected?'No preferred boarding zone supplied.':'Boarding zones are schematic. Choose a platform for guidance.';
   root.querySelector('.summary').textContent=selected?selected.label:available?'Choose a platform':'No available platforms';
   root.querySelector('.detail').textContent=selected?selected.guidance:available?'Closed platforms cannot be selected.':'Check the station notice before boarding.';
  }
