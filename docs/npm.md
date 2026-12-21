@@ -23,6 +23,7 @@ These registry commands are the planned names. They become usable once the owner
 | Level Selector | `npm i @brajesh31-dev/atlas-level-selector` |
 | Step-Free Path | `npm i @brajesh31-dev/atlas-step-free-path` |
 | Elevator Panel | `npm i @brajesh31-dev/atlas-elevator-panel` |
+| Platform Gap Guide | `npm i @brajesh31-dev/atlas-platform-gap-guide` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
