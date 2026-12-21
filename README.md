@@ -50,6 +50,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Recent Journey History | Reuse a past route | Search recorded journeys, preview the itinerary, and send its endpoints to a fresh draft. |
 | Lost Item Report | Prepare a lost property draft | Fill the intake tag, review the details, and pass the draft to your site without submitting it. |
 | Service Feedback | Draft a concrete service issue | Pick a service area and stamp an issue onto the draft. |
+| Assisted Travel Request | Request practical station help | Select the meeting station and assistance; include only after explicit consent. |
 
 ## Use the components
 
