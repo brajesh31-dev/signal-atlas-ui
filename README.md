@@ -45,6 +45,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Credit Allocation | Distribute a limited credit balance | Assign or release credit without exceeding the item cap or available balance. |
 | Route Subscription | Draft per-line alert preferences | Follow a line and choose whether major or all updates are included. |
 | Alert Priority | Preview a threshold for service alerts | Choose a priority lens and see matching example alerts. |
+| Quiet Hours | Configure and preview a local quiet schedule | Scrub a 24-hour dial to see whether the time falls inside the quiet window. |
 
 ## Use the components
 
