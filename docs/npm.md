@@ -55,6 +55,7 @@ These registry commands are the planned names. They become usable once the owner
 | Delay Snapshot | `npm i @brajesh31-dev/atlas-delay-snapshot` |
 | Line Capacity Gauge | `npm i @brajesh31-dev/atlas-line-capacity-gauge` |
 | Peak Window Guide | `npm i @brajesh31-dev/atlas-peak-window-guide` |
+| Connection Pair Matrix | `npm i @brajesh31-dev/atlas-connection-pair-matrix` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
