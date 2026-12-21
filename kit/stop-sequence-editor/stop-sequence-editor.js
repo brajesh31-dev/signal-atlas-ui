@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const el=(tag,kind,text)=>{const e=document.createElement(tag);if(kind)e.className=kind;if(text)e.textContent=text;return e;};
 function normalize(entries){
  const seen=new Set();
@@ -40,7 +39,7 @@ footer{padding:.5rem 1.15rem .66rem;border-top:1px solid var(--line);color:#3651
 <ol aria-label="Ordered stops"></ol>
 <footer role="status"></footer>
 </section>`;
-  r.querySelector('header').style.setProperty('--plate',`url("${asset('./dispatch-order.webp')}")`);
+  r.querySelector('header').style.setProperty('--plate',`url("${new URL('./dispatch-order.webp', import.meta.url).href}")`);
   const list=r.querySelector('ol');
   list.addEventListener('click',event=>{
    const button=event.target.closest('button[data-move]');
