@@ -23,6 +23,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Walking Radius | Filter a directory by estimated walking time | Move the budget slider and see the actual reachable stop list. |
 | Exit Compass | Choose a signed station exit | Select an exit to see its actual plan bearing and directions. |
 | Level Selector | Inspect features of station levels | Switch floors and filter for confirmed step-free features. |
+| Step-Free Path | Inspect accessibility across the links of a route | See a reported closure, an unconfirmed link, or complete supplied coverage. |
 
 ## Use the components
 
