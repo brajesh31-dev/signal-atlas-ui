@@ -55,6 +55,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Disruption Digest | Inspect confirmed service updates | Read the newest update first, or pull an older slip to understand what changed. |
 | Reroute Selector | Pick a replacement itinerary | Compare detour estimates and verified step-free options; the choice stays in the host form. |
 | Delay Snapshot | Compare an estimate at a stop | Read the date and exact offset without guessing whether an estimate exists. |
+| Line Capacity Gauge | Read reported line utilization | Compare passenger counts and stated capacity, without implying seat availability. |
 
 ## Use the components
 
