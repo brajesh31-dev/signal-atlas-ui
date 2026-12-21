@@ -67,11 +67,26 @@ These registry commands are the planned names. They become usable once the owner
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
 
-```js
-import '@brajesh31-dev/atlas-location-finder';
+```html
+<form id="pickup-form">
+  <atlas-location-finder name="pickup" survey-demo></atlas-location-finder>
+</form>
 ```
 
-Then use `<atlas-location-finder name="pickup"></atlas-location-finder>` in your HTML. The full-kit package supports the root import to register all controls and individual subpaths such as `@brajesh31-dev/signal-atlas-ui/location-finder`. These modules need the browser's custom-elements APIs; in server-rendered apps, load them only on the client. Use a browser bundler that preserves URLs relative to the modules or serve the module and sibling media files intact.
+```js
+import '@brajesh31-dev/atlas-location-finder';
+
+const form = document.querySelector('#pickup-form');
+const finder = form.querySelector('atlas-location-finder');
+finder.locations = [
+  { id: 'market', code: '01', name: 'Market', area: 'North Quarter',
+    detail: 'North entrance · step-free', x: 19, y: 32 }
+];
+```
+
+Search for `step-free` and choose Market in the list or on the map. Once selected, `new FormData(form).get('pickup')` returns `"market"`. The directory starts empty until you assign `locations`; `survey-demo` only selects the bundled fictional map. See the [Location Finder guide](location-finder.md) for supplying real locations and map art.
+
+The full-kit package supports the root import to register all controls and individual subpaths such as `@brajesh31-dev/signal-atlas-ui/location-finder`. These modules need the browser's custom-elements APIs; in server-rendered apps, load them only on the client. Use a browser bundler that preserves URLs relative to the modules or serve the module and sibling media files intact.
 
 ## Build and verify local packages
 
