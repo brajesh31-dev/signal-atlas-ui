@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const MAX_CENTS=10_000_000;
 const validAmount=n=>Number.isSafeInteger(n)&&n>0&&n<=MAX_CENTS;
 const demoFare=240;
@@ -48,7 +47,7 @@ button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid
  </div>
  <div class="actions" hidden><button class="add" type="button">Add demo ride</button><button class="undo" type="button">Undo last ride</button></div>
 </section>`;
-  root.querySelector('.ticket-head').style.setProperty('--ticket-print',`url("${asset('./ticket-print.webp')}")`);
+  root.querySelector('.ticket-head').style.setProperty('--ticket-print',`url("${new URL('./ticket-print.webp', import.meta.url).href}")`);
   root.querySelector('.add').addEventListener('click',()=>this.#edit(true));
   root.querySelector('.undo').addEventListener('click',()=>this.#edit(false));
  }
