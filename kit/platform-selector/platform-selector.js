@@ -1,5 +1,4 @@
-const asset=name=>new URL(name,import.meta.url).href;
-const plate=asset('./boarding-edge.webp');
+const plate=new URL('./boarding-edge.webp', import.meta.url).href;
 const zones={rear:{name:'Rear',position:'16.67%'},middle:{name:'Middle',position:'50%'},front:{name:'Front',position:'83.33%'}};
 const element=(tag,klass,value)=>{const out=document.createElement(tag);if(klass)out.className=klass;if(value!==undefined)out.textContent=value;return out;};
 
