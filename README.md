@@ -59,6 +59,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Peak Window Guide | Review recurring travel patterns | Compare weekday time bands without mistaking unlisted times for quiet periods. |
 | Connection Pair Matrix | Look up a station connection | Distinguish confirmed, unavailable, and unreported arrival-to-onward pairs. |
 | Operations Duty Board | Draft coverage | Assign a crew to each period and prevent overlapping assignments. |
+| Observation Checklist | Draft inspection observations | Record what was seen and flag follow-up without implying clearance. |
 
 ## Use the components
 
