@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -47,7 +47,9 @@ markup=[
  ('21 / Occupancy','Compare reported occupancy and choose an available carriage.',
   '<form><atlas-carriage-crowding name="carriage" default-value="front"></atlas-carriage-crowding></form>'),
  ('22 / Seat choice','Select an available seat on the coach plan using touch or keyboard.',
-  '<form><atlas-coach-seat-picker name="coach-seat"></atlas-coach-seat-picker></form>')
+  '<form><atlas-coach-seat-picker name="coach-seat"></atlas-coach-seat-picker></form>'),
+ ('23 / Bike storage','Choose equipment to see which available storage space actually fits.',
+  '<form><atlas-bike-space-picker name="bike-space"></atlas-bike-space-picker></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
