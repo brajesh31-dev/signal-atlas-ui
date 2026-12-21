@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const names={'depart-at':'Depart at','arrive-by':'Arrive by'};
 const pattern=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -42,7 +41,7 @@ footer{padding:.48rem 1.18rem .6rem;border-top:1px solid var(--edge);color:#3854
 </div><label class="when"><span class="label">Local date and time</span><input class="datetime" type="datetime-local" step="60"></label></fieldset>
 <div class="ticket" aria-hidden="true"><p class="intent"></p><p class="time"></p><p class="day"></p></div></div>
 <footer role="status"></footer></section>`;
-  r.querySelector('.ticket').style.setProperty('--blank',`url("${asset('./time-slip.webp')}")`);
+  r.querySelector('.ticket').style.setProperty('--blank',`url("${new URL('./time-slip.webp', import.meta.url).href}")`);
   r.querySelector('fieldset').addEventListener('change',event=>{
    if(this.#disabled)return;
    if(event.target.type==='radio'&&Object.hasOwn(names,event.target.value))this.#mode=event.target.value;
