@@ -10,7 +10,10 @@ const paths={
  approvalA:'M205 91H250Q263 91 273 103L321 153Q330 163 344 163H385',
  approvalB:'M385 163H443Q455 163 465 152L511 104Q523 91 537 91H568'
 };
-const art=name=>new URL(name,import.meta.url).href;
+const cueUrls = {
+  lock: new URL('./route-lock.wav', import.meta.url).href,
+  return: new URL('./route-return.wav', import.meta.url).href,
+};
 const x={request:55,junction:205,approval:385,review:568},y={request:91,junction:91,approval:163,review:91};
 export class AtlasBranchStepper extends HTMLElement{
  static formAssociated=true;
@@ -131,7 +134,7 @@ export class AtlasBranchStepper extends HTMLElement{
   <div class="route-picks" role="group" aria-label="Choose route without dragging"><button type="button" data-route="direct" aria-pressed="false">Direct</button><button type="button" data-route="approval" aria-pressed="false">Via approval</button></div>
   <div class="actions"><button type="button" class="btn back">← Back</button><button type="button" class="btn next"></button></div></div>
   </section>`;
-  const q=s=>this.root.querySelector(s);this.map=q('.map');this.map.style.setProperty('--plate','url("'+art('./branch-plate.webp')+'")');this.rider=q('.rider');this.rider.src=art('./route-marker.webp');this.lever=q('.lever');this.lever.querySelector('img').src=art('./interlock-handle.webp');this.mechanism=q('.switch-bay');this.sound=q('.sound');this.next=q('.next');this.back=q('.back');
+  const q=s=>this.root.querySelector(s);this.map=q('.map');this.map.style.setProperty('--plate','url("'+new URL('./branch-plate.webp', import.meta.url).href+'")');this.rider=q('.rider');this.rider.src=new URL('./route-marker.webp', import.meta.url).href;this.lever=q('.lever');this.lever.querySelector('img').src=new URL('./interlock-handle.webp', import.meta.url).href;this.mechanism=q('.switch-bay');this.sound=q('.sound');this.next=q('.next');this.back=q('.back');
   this.routePicks=q('.route-picks');
   this.routePicks.addEventListener('click',e=>{const button=e.target.closest('button[data-route]');if(!button||!this.#canThrow()||this.#drag)return;this.#unlock();this.#commit(button.dataset.route);});
   this.next.addEventListener('click',()=>{this.#unlock();this.#forward();});this.back.addEventListener('click',()=>{this.#unlock();this.#back();});
@@ -149,7 +152,7 @@ export class AtlasBranchStepper extends HTMLElement{
   for(const [id,n] of Object.entries(this.nodes))n.addEventListener('click',()=>{const i=this.#path.indexOf(id);if(i>=0&&id!==this.#current)this.#goBack(i);});
 
  }
- connectedCallback(){if(this.getAttribute('start-at')==='junction'&&this.#path.length===1){this.#current='junction';this.#path=['request','junction'];}this.#setAngle(0);for(const id of ['lock','return'])if(!this.#preloads.has(id))this.#preloads.set(id,fetch(art('./route-'+id+'.wav')).then(r=>{if(!r.ok)throw Error('Sound unavailable');return r.arrayBuffer();}).catch(()=>null));this.#paint();}
+ connectedCallback(){if(this.getAttribute('start-at')==='junction'&&this.#path.length===1){this.#current='junction';this.#path=['request','junction'];}this.#setAngle(0);for(const id of ['lock','return'])if(!this.#preloads.has(id))this.#preloads.set(id,fetch(cueUrls[id]).then(r=>{if(!r.ok)throw Error('Sound unavailable');return r.arrayBuffer();}).catch(()=>null));this.#paint();}
  disconnectedCallback(){if(this.#frame)cancelAnimationFrame(this.#frame);this.#frame=0;this.#riderPath=[];this.#cancel();this.#stopDrive();}
  get value(){return {route:this.#route,step:this.#current,visited:[...this.#path],finished:this.#done};}
  formResetCallback(){this.#reset();}
