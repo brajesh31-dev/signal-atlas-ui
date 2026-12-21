@@ -36,6 +36,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Ticket Quantity | Choose quantities within category and group limits | Shows the total and submits the selected breakdown as form data. |
 | Fare Breakdown | Inspect an itemized quote | Unfold the receipt to read charges and credits without making a payment. |
 | Pass Period | Compare fixed pass dates with a journey | Choose an eligible pass for the entire date range. |
+| Transfer Validity | Check a supplied transfer window | Scrub the clock to see the exact expiry boundary, not the device time. |
 
 ## Use the components
 
