@@ -17,7 +17,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 09 | Route Compare | Compare two itineraries by cost, time and transfers | Standalone and browser tested |
 | 10 | Stop Sequence Editor | Reorder a custom set of requested stops | Standalone and browser tested |
 | 11 | Origin and Destination | Select validated endpoints and swap them | Standalone and browser tested |
-| 12 | Trip Time Selector | Choose a date/time and depart-at or arrive-by intent | Planned |
+| 12 | Trip Time Selector | Choose a date/time and depart-at or arrive-by intent | Standalone and browser tested |
 | 13 | Service Calendar | Browse days with known service patterns and exceptions | Planned |
 | 14 | Time Zone Ticket | Convert a selected local arrival to a second station time zone | Planned |
 | 15 | Walking Radius | Filter reachable stops by maximum walking duration | Planned |
