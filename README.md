@@ -25,6 +25,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Level Selector | Inspect features of station levels | Switch floors and filter for confirmed step-free features. |
 | Step-Free Path | Inspect accessibility across the links of a route | See a reported closure, an unconfirmed link, or complete supplied coverage. |
 | Elevator Panel | Read elevator reports by floor pair | See which cars serve both levels and whether reports list them as available. |
+| Platform Gap Guide | Inspect reported boarding dimensions by door | See reported gap, signed step, and bridge availability without inferring safety. |
 
 ## Use the components
 
