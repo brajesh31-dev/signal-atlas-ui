@@ -8,11 +8,13 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | --- | --- | --- |
 | Branch Stepper | Choose a path in a workflow | Drag and reverse the switch, use the keyboard, or tap Direct / Via approval. |
 | Service Notice | Tell visitors what is affected and how to continue | Choose a line, then pull its shutter down to reveal the detour. Slide up to reverse; a button and arrow keys work too. |
-| Location Finder | Search a small directory and make a real selection | Filter by name, district, or code; use Arrow Down to reach results. Choose the map marker or matching result. Both reflect the same selection. |
+| Location Finder | Search a small directory and make a real selection | Search by name, district, stop code or entrance notes. Pick a pin or result to magnify its spot and read the entrance details. |
 | Departure Board | Read scheduled and expected times and browse departure windows | Earlier/Later turn the board by one page. Delays and cancellations are labeled in text. |
 | Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys. Closed platforms are disabled; the chosen value is a real form field. |
 
 ## Use the components
+
+[Location Finder interaction guide](docs/location-finder.md)
 
 Each component folder is standalone; keep its JavaScript and media together. Import its named module from your HTML. To see the separate demos, run `python -m http.server 8765 --directory kit` from this directory, then open the desired folder under `http://localhost:8765`. You can open the assembled interactive HTML directly without a server. It embeds the assets and has no network requests.
 
