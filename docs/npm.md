@@ -29,6 +29,7 @@ These registry commands are the planned names. They become usable once the owner
 | Bike Space Picker | `npm i @brajesh31-dev/atlas-bike-space-picker` |
 | Station Amenities | `npm i @brajesh31-dev/atlas-station-amenities` |
 | Locker Bay | `npm i @brajesh31-dev/atlas-locker-bay` |
+| Pickup Window | `npm i @brajesh31-dev/atlas-pickup-window` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
