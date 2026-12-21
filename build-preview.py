@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -19,7 +19,9 @@ markup=[
  ('07 / Connections','Adjust the walk or buffer and compare time needed against time available.',
   '<atlas-transfer-clock demo></atlas-transfer-clock>'),
  ('08 / Journey strip','Inspect a stop to read the incoming leg and any connection time.',
-  '<atlas-trip-timeline></atlas-trip-timeline>')
+  '<atlas-trip-timeline></atlas-trip-timeline>'),
+ ('09 / Trade-offs','Compare the same routes by time, fare or transfers.',
+  '<atlas-route-compare></atlas-route-compare>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
