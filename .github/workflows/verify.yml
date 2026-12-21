@@ -29,6 +29,7 @@ jobs:
           python3 verify-fares.py
           python3 verify-transfers.py
           python3 verify-timeline.py
+          python3 verify-route-compare.py
       - name: Verify clean component and full-kit npm installs
         run: |
           python3 tools/pack-npm.py --version 1.0.0-ci --output "${RUNNER_TEMP}/atlas-npm"
