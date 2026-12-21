@@ -60,7 +60,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 52 | Connection Pair Matrix | Find direct interchange pairs in a compact accessible matrix | Standalone and browser tested |
 | 53 | Operations Duty Board | Assign demo coverage periods while preventing scheduler overlaps | Standalone and browser tested |
 | 54 | Observation Checklist | Capture maintenance observations against an editable checklist | Standalone and browser tested |
-| 55 | Track Work Calendar | Navigate scheduled closures along a maintenance date range | Planned |
+| 55 | Track Work Calendar | Navigate scheduled closures along a maintenance date range | Standalone and browser tested |
 | 56 | Wayfinding Sign Builder | Compose a legible direction sign with an arrow and destination | Planned |
 | 57 | Service Legend | Toggle meaningful map layers with explicit legend semantics | Planned |
 | 58 | Journey Export | Export the given trip as local, portable structured data | Planned |
