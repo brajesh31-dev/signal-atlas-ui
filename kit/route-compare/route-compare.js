@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const metrics={
  time:{key:'minutes',label:'Travel time',format:n=>`${n} min`,lead:'faster'},
@@ -62,7 +61,7 @@ footer{padding:.65rem 1.2rem .72rem;min-height:2.75rem;font-weight:720}
 </div>
 <footer role="status"></footer>
 </section>`;
-  root.querySelector('.panel').style.setProperty('--workprint',`url("${asset('./route-workprint.webp')}")`);
+  root.querySelector('.panel').style.setProperty('--workprint',`url("${new URL('./route-workprint.webp', import.meta.url).href}")`);
   root.querySelector('fieldset').addEventListener('change',ev=>{
    const next=ev.target.value,previous=this.#metric;
    if(next===previous||!Object.hasOwn(metrics,next))return;
