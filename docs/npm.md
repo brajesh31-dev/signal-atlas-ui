@@ -61,6 +61,7 @@ These registry commands are the planned names. They become usable once the owner
 | Track Work Calendar | `npm i @brajesh31-dev/atlas-track-work-calendar` |
 | Wayfinding Sign Builder | `npm i @brajesh31-dev/atlas-wayfinding-sign-builder` |
 | Service Legend | `npm i @brajesh31-dev/atlas-service-legend` |
+| Journey Export | `npm i @brajesh31-dev/atlas-journey-export` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
