@@ -35,7 +35,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 27 | Fare Zones | Select valid starting and ending fare zones on a schematic | Standalone and browser tested |
 | 28 | Ticket Quantity | Choose rider quantity by fare category within capacity rules | Standalone and browser tested |
 | 29 | Fare Breakdown | Inspect the line items and credits in a quoted fare | Standalone and browser tested |
-| 30 | Pass Period | Compare pass validity across a date range before selection | Planned |
+| 30 | Pass Period | Compare pass validity across a date range before selection | Standalone and browser tested |
 | 31 | Transfer Validity | Show when a ticket transfer expires relative to a supplied reference time | Planned |
 | 32 | Refund Estimator | Estimate refundable amount from transparent policy inputs | Planned |
 | 33 | Saved Ticket Tray | Organize existing demo tickets and choose one to display | Planned |
