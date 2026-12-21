@@ -14,6 +14,8 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 
 ## Use the components
 
+[Individual npm packages and the full-kit install](docs/npm.md) · Registry commands open after publication; local archives can be built now.
+
 [Location Finder interaction guide](docs/location-finder.md)
 
 Each component folder is standalone; keep its JavaScript and media together. Import its named module from your HTML. To see the separate demos, run `python -m http.server 8765 --directory kit` from this directory, then open the desired folder under `http://localhost:8765`. You can open the assembled interactive HTML directly without a server. It embeds the assets and has no network requests.
