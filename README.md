@@ -22,6 +22,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Time Zone Ticket | Compare one arrival in two station time zones | Choose the stations to see the local clocks, offsets and date rollover. |
 | Walking Radius | Filter a directory by estimated walking time | Move the budget slider and see the actual reachable stop list. |
 | Exit Compass | Choose a signed station exit | Select an exit to see its actual plan bearing and directions. |
+| Level Selector | Inspect features of station levels | Switch floors and filter for confirmed step-free features. |
 
 ## Use the components
 
