@@ -13,6 +13,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys to reveal [boarding guidance](docs/platform-selector.md). Closed platforms cannot be submitted. |
 | Fare Cap Meter | Explain day-cap spending | Add or undo a demo ride and see the billed total stop at the cap. |
 | Transfer Clock | Check whether a connection fits the time available | Set a walk time and buffer; compare two hands and read the margin. |
+| Trip Timeline | Inspect stop order, travel time and waiting time | Open stops to see actual interval and connection details. |
 
 ## Use the components
 
