@@ -16,6 +16,7 @@ These registry commands are the planned names. They become usable once the owner
 | Stop Sequence Editor | `npm i @brajesh31-dev/atlas-stop-sequence-editor` |
 | Origin and Destination | `npm i @brajesh31-dev/atlas-origin-destination` |
 | Trip Time Selector | `npm i @brajesh31-dev/atlas-trip-time-selector` |
+| Service Calendar | `npm i @brajesh31-dev/atlas-service-calendar` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
