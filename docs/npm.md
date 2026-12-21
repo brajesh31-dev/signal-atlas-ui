@@ -20,6 +20,7 @@ These registry commands are the planned names. They become usable once the owner
 | Time Zone Ticket | `npm i @brajesh31-dev/atlas-time-zone-ticket` |
 | Walking Radius | `npm i @brajesh31-dev/atlas-walking-radius` |
 | Exit Compass | `npm i @brajesh31-dev/atlas-exit-compass` |
+| Level Selector | `npm i @brajesh31-dev/atlas-level-selector` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
