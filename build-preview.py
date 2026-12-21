@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -75,7 +75,9 @@ markup=[
  ('35 / Journey review','Expand each leg and correct any station or timing conflicts.',
   '<form><atlas-reservation-summary name="itinerary"></atlas-reservation-summary></form>'),
  ('36 / Receipt file','Browse supplied proof-of-purchase records without making a payment.',
-  '<atlas-receipt-detail></atlas-receipt-detail>')
+  '<atlas-receipt-detail></atlas-receipt-detail>'),
+ ('37 / Credit tray','Move a fixed balance between eligible items without overdrawing it.',
+  '<form><atlas-credit-allocation name="credits"></atlas-credit-allocation></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
