@@ -56,7 +56,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 48 | Reroute Selector | Choose a replacement itinerary under a disruption constraint | Standalone and browser tested |
 | 49 | Delay Snapshot | Read the scheduled-versus-estimated time difference and freshness | Standalone and browser tested |
 | 50 | Line Capacity Gauge | Inspect capacity bands and thresholds for a selected departure | Standalone and browser tested |
-| 51 | Peak Window Guide | Explore timetable windows with typical crowding, not a live prediction | Planned |
+| 51 | Peak Window Guide | Explore timetable windows with typical crowding, not a live prediction | Standalone and browser tested |
 | 52 | Connection Pair Matrix | Find direct interchange pairs in a compact accessible matrix | Planned |
 | 53 | Operations Duty Board | Assign demo coverage periods while preventing scheduler overlaps | Planned |
 | 54 | Observation Checklist | Capture maintenance observations against an editable checklist | Planned |
