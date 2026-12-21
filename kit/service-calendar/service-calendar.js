@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const MIN='1900-01',MAX='2099-12';
 const statusLabel={normal:'Regular service',reduced:'Reduced service',closed:'No service'};
 const monthName=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -55,7 +54,7 @@ footer{padding:.53rem 1.12rem .68rem;background:#eef4ff;border-top:1px solid var
 </div>
 <footer role="status"><p class="info"></p><p class="detail"></p></footer>
 </section>`;
-  r.querySelector('header').style.setProperty('--bulletin',`url("${asset('./service-bulletin.webp')}")`);
+  r.querySelector('header').style.setProperty('--bulletin',`url("${new URL('./service-bulletin.webp', import.meta.url).href}")`);
   r.querySelector('.previous').addEventListener('click',()=>this.#go(-1));
   r.querySelector('.next').addEventListener('click',()=>this.#go(1));
   r.querySelector('.days').addEventListener('focusin',event=>{
