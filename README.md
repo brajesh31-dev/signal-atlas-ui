@@ -62,6 +62,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Observation Checklist | Draft inspection observations | Record what was seen and flag follow-up without implying clearance. |
 | Track Work Calendar | Browse planned track work | Read all supplied items on a date without treating an unlisted day as normal service. |
 | Wayfinding Sign Builder | Compose a destination sign | Preview and reverse the arrow without posting anything. |
+| Service Legend | Explain schematic map layers | Toggle genuine layers and keep patterns readable without relying on color alone. |
 
 ## Use the components
 
