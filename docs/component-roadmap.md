@@ -41,7 +41,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 33 | Saved Ticket Tray | Organize existing demo tickets and choose one to display | Standalone and browser tested |
 | 34 | Ticket Barcode Reveal | Present a supplied barcode with an equivalent text identifier | Standalone and browser tested |
 | 35 | Reservation Summary | Review and correct an itinerary before confirming externally | Standalone and browser tested |
-| 36 | Receipt Detail | Expand a proof-of-purchase item without invoking a payment | Planned |
+| 36 | Receipt Detail | Expand a proof-of-purchase item without invoking a payment | Standalone and browser tested |
 | 37 | Credit Allocation | Apply a limited balance across eligible items without overspending | Planned |
 | 38 | Route Subscription | Configure service update subscriptions for specific lines | Planned |
 | 39 | Alert Priority | Set disruption thresholds and preview matching alert examples | Planned |
