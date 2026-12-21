@@ -33,7 +33,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 25 | Locker Bay | Choose an available locker size and bay | Standalone and browser tested |
 | 26 | Pickup Window | Select an available staffed station pickup appointment | Standalone and browser tested |
 | 27 | Fare Zones | Select valid starting and ending fare zones on a schematic | Standalone and browser tested |
-| 28 | Ticket Quantity | Choose rider quantity by fare category within capacity rules | Planned |
+| 28 | Ticket Quantity | Choose rider quantity by fare category within capacity rules | Standalone and browser tested |
 | 29 | Fare Breakdown | Inspect the line items and credits in a quoted fare | Planned |
 | 30 | Pass Period | Compare pass validity across a date range before selection | Planned |
 | 31 | Transfer Validity | Show when a ticket transfer expires relative to a supplied reference time | Planned |
