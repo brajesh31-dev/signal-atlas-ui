@@ -9,7 +9,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Branch Stepper | Choose a path in a workflow | Drag and reverse the switch, use the keyboard, or tap Direct / Via approval. |
 | Service Notice | Tell visitors what is affected and how to continue | Choose a line, then pull its shutter down to reveal the detour. Slide up to reverse; a button and arrow keys work too. |
 | Location Finder | Search a small directory and make a real selection | Search by name, district, stop code or entrance notes. Pick a pin or result to magnify its spot and read the entrance details. |
-| Departure Board | Read scheduled and expected times and browse departure windows | Earlier/Later turn the board by one page. Delays and cancellations are labeled in text. |
+| Departure Board | Read scheduled and expected times and browse departure windows | [Jump to a scheduled window](docs/departure-board.md) or flip earlier and later. Delays and cancellations are labeled in text. |
 | Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys. Closed platforms are disabled; the chosen value is a real form field. |
 
 ## Use the components
