@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -25,7 +25,9 @@ markup=[
  ('10 / Dispatch order','Drag a numbered handle, or use the arrows, to reorder the stops.',
   '<form><atlas-stop-sequence-editor name="stops"></atlas-stop-sequence-editor></form>'),
  ('11 / Endpoints','Pick different stations, then swap the direction.',
-  '<form><atlas-origin-destination name="journey" default-from="harbor" default-to="ferry"></atlas-origin-destination></form>')
+  '<form><atlas-origin-destination name="journey" default-from="harbor" default-to="ferry"></atlas-origin-destination></form>'),
+ ('12 / Local timing','Choose depart-at or arrive-by and change the local time on the slip.',
+  '<form><atlas-trip-time-selector name="timing" default-time="2026-12-21T08:30" earliest="2026-12-21T05:00" latest="2026-12-22T01:30"></atlas-trip-time-selector></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
