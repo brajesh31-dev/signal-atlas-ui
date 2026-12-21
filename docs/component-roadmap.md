@@ -11,7 +11,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 03 | Location Finder | Search a directory and select a matching map point | Verified on main |
 | 04 | Departure Board | Browse sorted departures or jump to a scheduled window | Browser suite passed; tracked on main |
 | 05 | Platform Selector | Choose an open platform and read its boarding guidance | Browser suite passed; tracked on main |
-| 06 | Fare Cap Meter | Explain spending relative to a fare cap | Planned |
+| 06 | Fare Cap Meter | Explain spending relative to a fare cap | Standalone and browser tested |
 | 07 | Transfer Clock | Calculate whether a walking connection fits a time budget | Planned |
 | 08 | Trip Timeline | Inspect already planned stops and connection durations | Planned |
 | 09 | Route Compare | Compare two itineraries by cost, time and transfers | Planned |
