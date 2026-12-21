@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector','delay-snapshot','line-capacity-gauge','peak-window-guide','connection-pair-matrix','operations-duty-board','observation-checklist','track-work-calendar']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector','delay-snapshot','line-capacity-gauge','peak-window-guide','connection-pair-matrix','operations-duty-board','observation-checklist','track-work-calendar','wayfinding-sign-builder']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -113,7 +113,9 @@ markup=[
  ('54 / Observation checklist','Draft observations and keep follow-up separate from completed work.',
   '<form><atlas-observation-checklist name="observations"></atlas-observation-checklist></form>'),
  ('55 / Track work calendar','Find planned work dates inside the supplied reporting window.',
-  '<atlas-track-work-calendar></atlas-track-work-calendar>')
+  '<atlas-track-work-calendar></atlas-track-work-calendar>'),
+ ('56 / Wayfinding sign builder','Compose a draft destination sign with a directional arrow.',
+  '<form><atlas-wayfinding-sign-builder name="sign"></atlas-wayfinding-sign-builder></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
