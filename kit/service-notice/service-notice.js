@@ -1,4 +1,3 @@
-const asset = name => new URL(name, import.meta.url).href;
 const states={normal:'Running',degraded:'Limited',outage:'Suspended'};
 export class AtlasServiceNotice extends HTMLElement {
   #services=[]; #active=null; #selected=null; #scope=''; #updated=''; #cancel=()=>{}; #render=()=>{};
@@ -95,8 +94,8 @@ button:focus-visible{outline:.17rem solid #1743c9;outline-offset:.13rem}
       select=root.querySelector('select'),figure=root.querySelector('figure'),status=root.querySelector('.status'),
       title=detail.querySelector('h3'),copy=detail.querySelector('p'),advice=detail.querySelector('.advice'),
       footer=root.querySelector('footer'),stops=[...root.querySelectorAll('.stop-label')];
-    board.style.setProperty('--plate','url("'+asset('./notice-enamel.webp')+'")');
-    pull.querySelector('img').src=asset('./shutter-pull.webp');
+    board.style.setProperty('--plate','url("'+new URL('./notice-enamel.webp', import.meta.url).href+'")');
+    pull.querySelector('img').src=new URL('./shutter-pull.webp', import.meta.url).href;
     let drag=null,suppress=false,audio=null;
     const service=()=>this.#services.find(s=>s.id===this.#selected);
     const expanded=()=>this.#active!==null;
