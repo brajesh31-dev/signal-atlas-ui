@@ -22,7 +22,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 14 | Time Zone Ticket | Convert a selected local arrival to a second station time zone | Standalone and browser tested |
 | 15 | Walking Radius | Filter reachable stops by maximum walking duration | Standalone and browser tested |
 | 16 | Exit Compass | Choose a signed station exit by bearing and destination | Standalone and browser tested |
-| 17 | Level Selector | Switch between station floor plans and accessible routes | Planned |
+| 17 | Level Selector | Inspect station levels and confirmed step-free features | Standalone and browser tested |
 | 18 | Step-Free Path | Inspect a continuous step-free route and identify the blocking link | Planned |
 | 19 | Elevator Panel | Read the operating status of station elevators by floor pair | Planned |
 | 20 | Platform Gap Guide | Read vehicle-to-platform clearances and access equipment by door | Planned |
