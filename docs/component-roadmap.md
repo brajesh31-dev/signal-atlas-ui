@@ -37,7 +37,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 29 | Fare Breakdown | Inspect the line items and credits in a quoted fare | Standalone and browser tested |
 | 30 | Pass Period | Compare pass validity across a date range before selection | Standalone and browser tested |
 | 31 | Transfer Validity | Show when a ticket transfer expires relative to a supplied reference time | Standalone and browser tested |
-| 32 | Refund Estimator | Estimate refundable amount from transparent policy inputs | Planned |
+| 32 | Refund Estimator | Estimate refundable amount from transparent policy inputs | Standalone and browser tested |
 | 33 | Saved Ticket Tray | Organize existing demo tickets and choose one to display | Planned |
 | 34 | Ticket Barcode Reveal | Present a supplied barcode with an equivalent text identifier | Planned |
 | 35 | Reservation Summary | Review and correct an itinerary before confirming externally | Planned |
