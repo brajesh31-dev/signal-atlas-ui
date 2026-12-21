@@ -1,0 +1,36 @@
+# Install Signal Atlas
+
+These registry commands are the planned names. They become usable once the owner publishes the first version to npm. Until then, use the local package instructions below or try the [live gallery](https://brajesh31-dev.github.io/signal-atlas-ui/).
+
+| Package | Command after publication |
+| --- | --- |
+| Branch Stepper | `npm i @brajesh31-dev/atlas-branch-stepper` |
+| Service Notice | `npm i @brajesh31-dev/atlas-service-notice` |
+| Location Finder | `npm i @brajesh31-dev/atlas-location-finder` |
+| Departure Board | `npm i @brajesh31-dev/atlas-departure-board` |
+| Platform Selector | `npm i @brajesh31-dev/atlas-platform-selector` |
+| Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
+
+Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
+
+```js
+import '@brajesh31-dev/atlas-location-finder';
+```
+
+Then use `<atlas-location-finder name="pickup"></atlas-location-finder>` in your HTML. The full-kit package supports the root import to register all controls and individual subpaths such as `@brajesh31-dev/signal-atlas-ui/location-finder`. These modules need the browser's custom-elements APIs; in server-rendered apps, load them only on the client. Use a browser bundler that preserves URLs relative to the modules or serve the module and sibling media files intact.
+
+## Build and verify local packages
+
+From a checkout with Python 3, Node.js and npm:
+
+```sh
+python tools/pack-npm.py --version 1.0.0-rc.1
+```
+
+This writes one archive per existing component and one full-kit archive to `dist/npm/`. Read `manifest.json` there for exact names, files and export paths. To install an archive locally, pass its absolute path to `npm install`, for example:
+
+```sh
+npm install /path/to/signal-atlas-ui/dist/npm/brajesh31-dev-atlas-location-finder-1.0.0-rc.1.tgz
+```
+
+To check the archives, install Python Playwright and Chromium in a test environment, then run `python tools/verify-npm.py`. The test installs each archive into a clean project without a registry, loads its exports in Chromium, and checks its packaged imagery and audio files. It does not publish anything. The release inventory still has a [59-component target](component-roadmap.md); an archive is not evidence that an unfinished control is ready to ship.
