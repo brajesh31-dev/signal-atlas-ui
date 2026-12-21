@@ -30,6 +30,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Coach Seat Picker | Choose an available seat from a coach layout | Move through rows with arrow keys and submit a selected seat ID. |
 | Bike Space Picker | Choose an available storage spot that fits a bicycle | Switch equipment to see incompatible choices disappear from the form. |
 | Station Amenities | Filter station features by schedule and access | Expand a result for its location, listed hours, and step-free information. |
+| Locker Bay | Select an available locker at or above a minimum size | Fit status, keyboard navigation, and a real form value. |
 
 ## Use the components
 
