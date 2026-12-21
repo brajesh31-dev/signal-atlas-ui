@@ -3,3 +3,5 @@ proof/
 dist/
 Signal-Atlas-Metro-Interactive.html
 *.tgz
+
+node_modules/
