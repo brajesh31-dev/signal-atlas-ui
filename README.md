@@ -52,6 +52,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Service Feedback | Draft a concrete service issue | Pick a service area and stamp an issue onto the draft. |
 | Assisted Travel Request | Request practical station help | Select the meeting station and assistance; include only after explicit consent. |
 | Local Resource Sheet | Offer categorized station links | Open a station, access, or service leaflet without leaving the gallery. |
+| Disruption Digest | Inspect confirmed service updates | Read the newest update first, or pull an older slip to understand what changed. |
 
 ## Use the components
 
