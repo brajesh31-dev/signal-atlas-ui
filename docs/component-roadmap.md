@@ -28,7 +28,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 20 | Platform Gap Guide | Read vehicle-to-platform clearances and access equipment by door | Standalone and browser tested |
 | 21 | Carriage Crowding | Choose a carriage using occupancy bands with text alternatives | Standalone and browser tested |
 | 22 | Coach Seat Picker | Select available seats on an actual carriage layout | Standalone and browser tested |
-| 23 | Bike Space Picker | Select a bike slot with equipment-fit constraints | Planned |
+| 23 | Bike Space Picker | Select a bike slot with equipment-fit constraints | Standalone and browser tested |
 | 24 | Station Amenities | Filter amenities by availability, hours and accessibility | Planned |
 | 25 | Locker Bay | Choose an available locker size and bay | Planned |
 | 26 | Pickup Window | Select an available staffed station pickup appointment | Planned |
