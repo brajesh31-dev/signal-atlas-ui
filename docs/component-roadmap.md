@@ -9,8 +9,8 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 01 | Branch Stepper | Choose and reverse a route through a workflow | Verified on main |
 | 02 | Service Notice | Read a disruption and its detour on an affected line | Verified on main |
 | 03 | Location Finder | Search a directory and select a matching map point | Verified on main |
-| 04 | Departure Board | Browse sorted departures in adjacent schedule windows | Local browser suite passed; CI tracked on main |
-| 05 | Platform Selector | Choose a boarding platform from a track schematic | Local browser suite passed; CI tracked on main |
+| 04 | Departure Board | Browse sorted departures or jump to a scheduled window | Browser suite passed; tracked on main |
+| 05 | Platform Selector | Choose an open platform and read its boarding guidance | Browser suite passed; tracked on main |
 | 06 | Fare Cap Meter | Explain spending relative to a fare cap | Planned |
 | 07 | Transfer Clock | Calculate whether a walking connection fits a time budget | Planned |
 | 08 | Trip Timeline | Inspect already planned stops and connection durations | Planned |
@@ -25,7 +25,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 17 | Level Selector | Switch between station floor plans and accessible routes | Planned |
 | 18 | Step-Free Path | Inspect a continuous step-free route and identify the blocking link | Planned |
 | 19 | Elevator Panel | Read the operating status of station elevators by floor pair | Planned |
-| 20 | Platform Edge Guide | Read boarding zones and which doors serve each zone | Planned |
+| 20 | Platform Gap Guide | Read vehicle-to-platform clearances and access equipment by door | Planned |
 | 21 | Carriage Crowding | Choose a carriage using occupancy bands with text alternatives | Planned |
 | 22 | Coach Seat Picker | Select available seats on an actual carriage layout | Planned |
 | 23 | Bike Space Picker | Select a bike slot with equipment-fit constraints | Planned |
