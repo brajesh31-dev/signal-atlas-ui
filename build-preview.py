@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -57,7 +57,9 @@ markup=[
  ('26 / Staffed pickup','Choose a date and a reported available window. A selection does not book it.',
   '<form><atlas-pickup-window name="pickup-window"></atlas-pickup-window></form>'),
  ('27 / Fare schematic','Choose both endpoints to see the zones between them, without a price quote.',
-  '<form><atlas-fare-zones name="zones" default-from="market" default-to="terrace"></atlas-fare-zones></form>')
+  '<form><atlas-fare-zones name="zones" default-from="market" default-to="terrace"></atlas-fare-zones></form>'),
+ ('28 / Ticket counts','Adjust each fare category while keeping within the whole-party limit.',
+  '<form><atlas-ticket-quantity name="tickets"></atlas-ticket-quantity></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
