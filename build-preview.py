@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -79,7 +79,9 @@ markup=[
  ('37 / Credit tray','Move a fixed balance between eligible items without overdrawing it.',
   '<form><atlas-credit-allocation name="credits"></atlas-credit-allocation></form>'),
  ('38 / Route alerts','Set which lines you follow and the alert level for each.',
-  '<form><atlas-route-subscription name="alerts"></atlas-route-subscription></form>')
+  '<form><atlas-route-subscription name="alerts"></atlas-route-subscription></form>'),
+ ('39 / Priority panel','Choose a threshold and see which example alerts match.',
+  '<form><atlas-alert-priority name="priority"></atlas-alert-priority></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
