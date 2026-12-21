@@ -31,7 +31,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 23 | Bike Space Picker | Select a bike slot with equipment-fit constraints | Standalone and browser tested |
 | 24 | Station Amenities | Filter amenities by availability, hours and accessibility | Standalone and browser tested |
 | 25 | Locker Bay | Choose an available locker size and bay | Standalone and browser tested |
-| 26 | Pickup Window | Select an available staffed station pickup appointment | Planned |
+| 26 | Pickup Window | Select an available staffed station pickup appointment | Standalone and browser tested |
 | 27 | Fare Zones | Select valid starting and ending fare zones on a schematic | Planned |
 | 28 | Ticket Quantity | Choose rider quantity by fare category within capacity rules | Planned |
 | 29 | Fare Breakdown | Inspect the line items and credits in a quoted fare | Planned |
