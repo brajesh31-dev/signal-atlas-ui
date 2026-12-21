@@ -42,6 +42,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Ticket Barcode Reveal | Present a supplied linear barcode | Open the reader and select the matching text identifier. |
 | Reservation Summary | Review a proposed itinerary | Change an alternate service and resolve station or timing conflicts. |
 | Receipt Detail | Browse supplied proof-of-purchase records | Unfold a receipt to read its reference, merchant, date, and amount. |
+| Credit Allocation | Distribute a limited credit balance | Assign or release credit without exceeding the item cap or available balance. |
 
 ## Use the components
 
