@@ -40,10 +40,12 @@ try:
                 expect(h.locator('svg [data-layer=shuttle] path')).to_have_css('stroke-dasharray','8px, 6px')
                 if width==390 and environ.get('ATLAS_PROOF'):
                     h.evaluate("e=>e.scrollIntoView()");page.screenshot(path='/tmp/atlas57-proof.png',animations='disabled',timeout=15000)
+                use(rail);use(rail)
+                assert h.locator('svg > g').evaluate_all('els=>els.map(el=>el.dataset.layer)')==['rail','shuttle','transfer']
                 use(rail);use(shuttle);use(transfer)
                 assert value()==[] and paths()==0
                 expect(status).to_have_text('No map layers shown.')
-                assert h.evaluate('e=>e.changes')==4
+                assert h.evaluate('e=>e.changes')==6
                 h.evaluate("e=>e.closest('form').reset()");assert value()==['rail','transfer']
                 h.evaluate("e=>e.legend={available:['rail'],visible:['shuttle','rail']}")
                 expect(shuttle).to_be_disabled();expect(transfer).to_be_disabled()
