@@ -45,3 +45,7 @@ npm install /path/to/signal-atlas-ui/dist/npm/brajesh31-dev-atlas-location-finde
 ```
 
 To check the archives, install Python Playwright and Chromium in a test environment, then run `python tools/verify-npm.py`. The test installs each archive into a clean project without a registry, loads its exports in Chromium, and checks its packaged imagery and audio files. It does not publish anything. The release inventory still has a [59-component target](component-roadmap.md); an archive is not evidence that an unfinished control is ready to ship.
+
+## Verify a bundled consumer
+
+`tools/verify-vite-consumer.py` builds an isolated Vite application from the individual Location Finder tarball and again from the full kit's Location Finder subpath. It serves both below a non-root URL and checks that the survey image decodes, selection still works, and the confirmation sound plays. CI runs this check separately from loading straight from `node_modules`. The components use literal relative module URLs for packaged media so a production bundler can resolve them.
