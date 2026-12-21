@@ -11,6 +11,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Location Finder | Search a small directory and make a real selection | Search by name, district, stop code or entrance notes. Pick a pin or result to magnify its spot and read the entrance details. |
 | Departure Board | Read scheduled and expected times and browse departure windows | [Jump to a scheduled window](docs/departure-board.md) or flip earlier and later. Delays and cancellations are labeled in text. |
 | Platform Selector | Choose an available boarding edge | Select by touch, click, or arrow keys to reveal [boarding guidance](docs/platform-selector.md). Closed platforms cannot be submitted. |
+| Fare Cap Meter | Explain day-cap spending | Add or undo a demo ride and see the billed total stop at the cap. |
 
 ## Use the components
 
