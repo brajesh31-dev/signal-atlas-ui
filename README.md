@@ -37,6 +37,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Fare Breakdown | Inspect an itemized quote | Unfold the receipt to read charges and credits without making a payment. |
 | Pass Period | Compare fixed pass dates with a journey | Choose an eligible pass for the entire date range. |
 | Transfer Validity | Check a supplied transfer window | Scrub the clock to see the exact expiry boundary, not the device time. |
+| Refund Estimator | Preview a policy-based refund | Choose eligible tickets and inspect the rate, fee, and resulting estimate. |
 
 ## Use the components
 
