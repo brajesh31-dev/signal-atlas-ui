@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -51,7 +51,9 @@ markup=[
  ('23 / Bike storage','Choose equipment to see which available storage space actually fits.',
   '<form><atlas-bike-space-picker name="bike-space"></atlas-bike-space-picker></form>'),
  ('24 / Station services','Filter by listed hours or confirmed step-free access. Open an entry to read where it is.',
-  '<atlas-station-amenities></atlas-station-amenities>')
+  '<atlas-station-amenities></atlas-station-amenities>'),
+ ('25 / Luggage lockers','Choose the minimum size and pick an open door on the cabinet.',
+  '<form><atlas-locker-bay name="locker"></atlas-locker-bay></form>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
