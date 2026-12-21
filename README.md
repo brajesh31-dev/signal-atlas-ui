@@ -49,6 +49,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Station Bookmark | Manage up to three preferred stations | File or remove a shortcut, and select it again without changing the stored set. |
 | Recent Journey History | Reuse a past route | Search recorded journeys, preview the itinerary, and send its endpoints to a fresh draft. |
 | Lost Item Report | Prepare a lost property draft | Fill the intake tag, review the details, and pass the draft to your site without submitting it. |
+| Service Feedback | Draft a concrete service issue | Pick a service area and stamp an issue onto the draft. |
 
 ## Use the components
 
