@@ -64,6 +64,6 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 56 | Wayfinding Sign Builder | Compose a legible direction sign with an arrow and destination | Standalone and browser tested |
 | 57 | Service Legend | Toggle meaningful map layers with explicit legend semantics | Standalone and browser tested |
 | 58 | Journey Export | Export the given trip as local, portable structured data | Standalone and browser tested |
-| 59 | Network Index | Browse routes in a lettered index while retaining meaningful back navigation | Planned |
+| 59 | Network Index | Browse routes in a lettered index while retaining meaningful back navigation | Standalone and browser tested |
 
 The list defines distinct jobs; substitute only a genuinely independent job if a design proves redundant while preserving the fixed total. Release after exactly 59 ready components plus a single umbrella are independently installable and verified.
