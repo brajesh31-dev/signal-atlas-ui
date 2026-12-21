@@ -34,6 +34,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Pickup Window | Select a staffed pickup window by local date | Full, closed, and unconfirmed windows stay unavailable. |
 | Fare Zones | Choose two endpoints on a fare schematic | Highlights the covered zones in either direction, including same-zone trips. |
 | Ticket Quantity | Choose quantities within category and group limits | Shows the total and submits the selected breakdown as form data. |
+| Fare Breakdown | Inspect an itemized quote | Unfold the receipt to read charges and credits without making a payment. |
 
 ## Use the components
 
