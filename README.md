@@ -51,6 +51,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Lost Item Report | Prepare a lost property draft | Fill the intake tag, review the details, and pass the draft to your site without submitting it. |
 | Service Feedback | Draft a concrete service issue | Pick a service area and stamp an issue onto the draft. |
 | Assisted Travel Request | Request practical station help | Select the meeting station and assistance; include only after explicit consent. |
+| Local Resource Sheet | Offer categorized station links | Open a station, access, or service leaflet without leaving the gallery. |
 
 ## Use the components
 
