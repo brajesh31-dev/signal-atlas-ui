@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const cap=30;
 const clamp=n=>Math.min(cap,Math.max(0,Math.round(n)));
 const svgNS='http://www.w3.org/2000/svg';
@@ -49,7 +48,7 @@ footer{padding:.53rem 1.13rem .63rem;background:#ebf3ff;border-top:1px solid var
  <ul class="list" aria-label="Reachable stops" tabindex="0"></ul></div>
 </div><footer role="status"></footer>
 </section>`;
-  r.querySelector('.draw').style.setProperty('--print',`url("${asset('./walking-print.webp')}")`);
+  r.querySelector('.draw').style.setProperty('--print',`url("${new URL('./walking-print.webp', import.meta.url).href}")`);
   const input=r.querySelector('input');
   input.addEventListener('input',()=>{this.#budget=Number(input.value);this.#paint();});
   input.addEventListener('change',()=>{
