@@ -12,7 +12,7 @@ markup=[
   '<form><atlas-location-finder name="station" survey-demo></atlas-location-finder></form>'),
  ('04 / Departures','Jump to a time window or flip earlier and later. Times are illustrative.',
   '<atlas-departure-board></atlas-departure-board>'),
- ('05 / Platforms','Choose an available boarding platform. Closed platforms cannot be selected.',
+ ('05 / Platforms','Choose an open platform to see its boarding zone and access directions.',
   '<form><atlas-platform-selector name="platform"></atlas-platform-selector></form>')
 ]
 page='''<!doctype html>
