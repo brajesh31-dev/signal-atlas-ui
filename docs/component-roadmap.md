@@ -14,7 +14,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 06 | Fare Cap Meter | Explain spending relative to a fare cap | Standalone and browser tested |
 | 07 | Transfer Clock | Calculate whether a walking connection fits a time budget | Standalone and browser tested |
 | 08 | Trip Timeline | Inspect already planned stops and connection durations | Standalone and browser tested |
-| 09 | Route Compare | Compare two itineraries by cost, time and transfers | Planned |
+| 09 | Route Compare | Compare two itineraries by cost, time and transfers | Standalone and browser tested |
 | 10 | Stop Sequence Editor | Reorder a custom set of requested stops | Planned |
 | 11 | Origin and Destination | Select validated endpoints and swap them | Planned |
 | 12 | Trip Time Selector | Choose a date/time and depart-at or arrive-by intent | Planned |
