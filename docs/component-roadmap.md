@@ -59,7 +59,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 51 | Peak Window Guide | Explore timetable windows with typical crowding, not a live prediction | Standalone and browser tested |
 | 52 | Connection Pair Matrix | Find direct interchange pairs in a compact accessible matrix | Standalone and browser tested |
 | 53 | Operations Duty Board | Assign demo coverage periods while preventing scheduler overlaps | Standalone and browser tested |
-| 54 | Observation Checklist | Capture maintenance observations against an editable checklist | Planned |
+| 54 | Observation Checklist | Capture maintenance observations against an editable checklist | Standalone and browser tested |
 | 55 | Track Work Calendar | Navigate scheduled closures along a maintenance date range | Planned |
 | 56 | Wayfinding Sign Builder | Compose a legible direction sign with an arrow and destination | Planned |
 | 57 | Service Legend | Toggle meaningful map layers with explicit legend semantics | Planned |
