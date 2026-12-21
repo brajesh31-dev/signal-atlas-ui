@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const formatCache=new Map();
 function makeFormat(zone){
  return new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'});
@@ -47,7 +46,7 @@ footer{padding:.5rem 1.14rem .6rem;border-top:1px solid var(--edge);background:#
  <div class="stub"><label><span class="label">Reference station</span><select class="reference"></select></label><p class="clock first-clock"></p><p class="date first-date"></p><p class="gmt first-gmt"></p></div>
  <div class="stub"><label><span class="label">Compare at station</span><select class="comparison"></select></label><p class="clock second-clock"></p><p class="date second-date"></p><p class="gmt second-gmt"></p></div>
 </div></div><footer role="status"></footer></section>`;
-  r.querySelector('.pair').style.setProperty('--stub',`url("${asset('./zone-counterfoil.webp')}")`);
+  r.querySelector('.pair').style.setProperty('--stub',`url("${new URL('./zone-counterfoil.webp', import.meta.url).href}")`);
   r.querySelector('.body').addEventListener('change',()=>this.#paint(true));
  }
  connectedCallback(){this.#paint();}
