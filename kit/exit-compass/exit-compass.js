@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const headings=['N','NE','E','SE','S','SW','W','NW'];
 const wrap=n=>((n%360)+360)%360;
 const cardinal=n=>headings[Math.round(n/45)%8];
@@ -46,7 +45,7 @@ footer{padding:.51rem 1.15rem .66rem;background:#edf4ff;border-top:1px solid var
  </svg></div>
  <fieldset><legend>Choose a signed exit</legend><div class="options"></div></fieldset>
 </div><footer role="status"><p class="summary"></p><p class="detail"></p></footer></section>`;
-  r.querySelector('.plate').style.setProperty('--tile',`url("${asset('./exit-enamel.webp')}")`);
+  r.querySelector('.plate').style.setProperty('--tile',`url("${new URL('./exit-enamel.webp', import.meta.url).href}")`);
   r.querySelector('.options').addEventListener('change',event=>{
    if(this.#disabled||event.target.type!=='radio')return;
    const previous=this.value;
