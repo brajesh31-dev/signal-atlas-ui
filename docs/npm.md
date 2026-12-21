@@ -52,6 +52,7 @@ These registry commands are the planned names. They become usable once the owner
 | Local Resource Sheet | `npm i @brajesh31-dev/atlas-local-resource-sheet` |
 | Disruption Digest | `npm i @brajesh31-dev/atlas-disruption-digest` |
 | Reroute Selector | `npm i @brajesh31-dev/atlas-reroute-selector` |
+| Delay Snapshot | `npm i @brajesh31-dev/atlas-delay-snapshot` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
