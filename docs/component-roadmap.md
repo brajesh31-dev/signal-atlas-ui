@@ -46,7 +46,7 @@ Use fictional service data and explicit example labels. Shared helpers, visual s
 | 38 | Route Subscription | Configure service update subscriptions for specific lines | Standalone and browser tested |
 | 39 | Alert Priority | Set disruption thresholds and preview matching alert examples | Standalone and browser tested |
 | 40 | Quiet Hours | Edit a daily notification window including midnight crossings | Standalone and browser tested |
-| 41 | Station Bookmark | Save and restore preferred stations in the caller’s data | Planned |
+| 41 | Station Bookmark | Save and restore preferred stations in the caller’s data | Standalone and browser tested |
 | 42 | Recent Journey History | Browse recent journeys and reuse one as a new draft | Planned |
 | 43 | Lost Item Report | Capture a lost-property description with relevant vehicle fields | Planned |
 | 44 | Service Feedback | Select a concrete problem and draft structured feedback | Planned |
