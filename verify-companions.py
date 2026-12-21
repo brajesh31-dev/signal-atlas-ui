@@ -93,15 +93,23 @@ with sync_playwright() as p:
   expect(b.get_by_text('No locations match')).to_be_visible()
   field.fill('harborfront');expect(b.get_by_role('button',name='Ferry Hall map marker')).to_be_visible()
   expect(b.get_by_role('button',name='Market map marker')).to_have_count(0)
+  expect(b.locator('.reading b')).to_have_text('01')
+  expect(b.locator('.match-ring')).to_have_count(1)
+  assert form_value() is None and page.evaluate('finderEvents.length')==0
   if style=='keys':
    field.focus();page.keyboard.press('ArrowDown');expect(b.get_by_role('button',name='04 Ferry Hall Harborfront')).to_be_focused()
    page.keyboard.press('Enter')
   else:act(b.get_by_role('button',name='Ferry Hall map marker'))
   assert form_value()=='ferry'
+  assert b.locator('.lens').evaluate("n=>n.style.getPropertyValue('--aim-x')")=='75%'
   expect(b.get_by_role('button',name='04 Ferry Hall Harborfront')).to_have_attribute('aria-pressed','true')
   before=page.evaluate('finderEvents.length')
   act(b.get_by_role('button',name='04 Ferry Hall Harborfront'))
   assert page.evaluate('finderEvents.length')==before
+  field.fill('step-free')
+  expect(b.get_by_text('Selected · outside search')).to_be_visible()
+  expect(b.locator('.lens')).to_have_class('lens')
+  assert form_value()=='ferry' and page.evaluate('finderEvents.length')==before
   act(b.get_by_role('button',name='Clear search'));expect(field).to_be_focused()
   assert form_value()=='ferry'
   act(b.get_by_role('button',name='Location finder sound'))
@@ -110,7 +118,9 @@ with sync_playwright() as p:
   assert form_value()=='civic' and page.evaluate('cues.length')==before
   expect(b.get_by_role('button',name='Civic Exchange map marker')).to_have_attribute('aria-pressed','true')
   expect(b.get_by_text('Exit B · staffed ticket office')).to_be_visible()
-  assert b.locator('.ticket-image').evaluate('n=>n.complete&&n.naturalWidth>0')
+  assert b.locator('.map-image').evaluate('n=>n.complete&&n.naturalWidth>0')
+  expect(b.locator('.lens')).to_have_class('lens has-location')
+  assert b.locator('.lens').evaluate("n=>getComputedStyle(n).getPropertyValue('--lens-size').includes('px')")
   assert a.locator('.scene').evaluate("n=>getComputedStyle(n).backgroundImage.includes('webp')")
   if width in (1280,390):
    page.wait_for_timeout(500);b.screenshot(path=f'proof/finder-{width}.png')
