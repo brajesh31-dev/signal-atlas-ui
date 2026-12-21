@@ -53,6 +53,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Assisted Travel Request | Request practical station help | Select the meeting station and assistance; include only after explicit consent. |
 | Local Resource Sheet | Offer categorized station links | Open a station, access, or service leaflet without leaving the gallery. |
 | Disruption Digest | Inspect confirmed service updates | Read the newest update first, or pull an older slip to understand what changed. |
+| Reroute Selector | Pick a replacement itinerary | Compare detour estimates and verified step-free options; the choice stays in the host form. |
 
 ## Use the components
 
