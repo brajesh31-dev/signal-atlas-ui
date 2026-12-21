@@ -64,6 +64,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Wayfinding Sign Builder | Compose a destination sign | Preview and reverse the arrow without posting anything. |
 | Service Legend | Explain schematic map layers | Toggle genuine layers and keep patterns readable without relying on color alone. |
 | Journey Export | Download a local copy of an itinerary | Choose JSON or text and opt in separately to supplied notes. |
+| Network Index | Find routes and listed stops | Read a route card and return to the same search and letter. |
 
 ## Use the components
 
