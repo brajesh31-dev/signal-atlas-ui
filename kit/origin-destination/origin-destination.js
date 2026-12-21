@@ -1,4 +1,3 @@
-const asset=name=>new URL(name,import.meta.url).href;
 const keys=['from','to'];
 export class AtlasOriginDestination extends HTMLElement {
  static formAssociated=true;
@@ -41,7 +40,7 @@ footer{padding:.58rem 1.15rem .69rem;background:#eef4ff;border-top:1px solid var
 </div><div class="track" aria-hidden="true"><div class="route"></div></div></div>
 <footer role="status"></footer>
 </section>`;
-  r.querySelector('header').style.setProperty('--plate',`url("${asset('./endpoint-enamel.webp')}")`);
+  r.querySelector('header').style.setProperty('--plate',`url("${new URL('./endpoint-enamel.webp', import.meta.url).href}")`);
   r.querySelector('.fields').addEventListener('change',ev=>{
    const key=ev.target.dataset.key;
    if(this.#disabled||!keys.includes(key))return;
