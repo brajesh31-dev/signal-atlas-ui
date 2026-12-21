@@ -9,6 +9,7 @@ These registry commands are the planned names. They become usable once the owner
 | Location Finder | `npm i @brajesh31-dev/atlas-location-finder` |
 | Departure Board | `npm i @brajesh31-dev/atlas-departure-board` |
 | Platform Selector | `npm i @brajesh31-dev/atlas-platform-selector` |
+| Fare Cap Meter | `npm i @brajesh31-dev/atlas-fare-cap-meter` |
 | Full kit | `npm i @brajesh31-dev/signal-atlas-ui` |
 
 Each component package includes its runtime code and media. It does not install other components or run install scripts. In browser-side application code, import the individual package to register its element:
