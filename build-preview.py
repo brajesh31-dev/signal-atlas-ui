@@ -10,7 +10,7 @@ markup=[
   '<atlas-service-notice></atlas-service-notice>'),
  ('03 / Wayfinding','Search the district index, then pick a pin to magnify its spot and read the entrance notes.',
   '<form><atlas-location-finder name="station" survey-demo></atlas-location-finder></form>'),
- ('04 / Departures','Browse earlier or later departures. The schedule is illustrative.',
+ ('04 / Departures','Jump to a time window or flip earlier and later. Times are illustrative.',
   '<atlas-departure-board></atlas-departure-board>'),
  ('05 / Platforms','Choose an available boarding platform. Closed platforms cannot be selected.',
   '<form><atlas-platform-selector name="platform"></atlas-platform-selector></form>')
