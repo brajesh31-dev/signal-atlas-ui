@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius','exit-compass','level-selector','step-free-path','elevator-panel','platform-gap-guide','carriage-crowding','coach-seat-picker','bike-space-picker','station-amenities','locker-bay','pickup-window','fare-zones','ticket-quantity','fare-breakdown','pass-period','transfer-validity','refund-estimator','saved-ticket-tray','ticket-barcode-reveal','reservation-summary','receipt-detail','credit-allocation','route-subscription','alert-priority','quiet-hours','station-bookmark','recent-journey-history','lost-item-report','service-feedback','assisted-travel-request','local-resource-sheet','disruption-digest','reroute-selector','delay-snapshot']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -99,7 +99,9 @@ markup=[
  ('47 / Disruption digest','Inspect confirmed service updates for one line, newest first.',
   '<atlas-disruption-digest></atlas-disruption-digest>'),
  ('48 / Reroute selector','Choose one replacement route; show verified step-free options only.',
-  '<form><atlas-reroute-selector name="replacement"></atlas-reroute-selector></form>')
+  '<form><atlas-reroute-selector name="replacement"></atlas-reroute-selector></form>'),
+ ('49 / Delay snapshot','Compare a scheduled arrival with the latest estimate at one stop.',
+  '<atlas-delay-snapshot></atlas-delay-snapshot>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
