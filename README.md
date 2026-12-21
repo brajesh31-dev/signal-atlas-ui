@@ -43,6 +43,7 @@ Signal Atlas uses cobalt routing, light enamel, high-contrast navy type, and yel
 | Reservation Summary | Review a proposed itinerary | Change an alternate service and resolve station or timing conflicts. |
 | Receipt Detail | Browse supplied proof-of-purchase records | Unfold a receipt to read its reference, merchant, date, and amount. |
 | Credit Allocation | Distribute a limited credit balance | Assign or release credit without exceeding the item cap or available balance. |
+| Route Subscription | Draft per-line alert preferences | Follow a line and choose whether major or all updates are included. |
 
 ## Use the components
 
