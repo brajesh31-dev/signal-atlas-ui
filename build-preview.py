@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, mimetypes, re
 kit=Path('kit')
-components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket']
+components=['branch-stepper','service-notice','location-finder','departure-board','platform-selector','fare-cap-meter','transfer-clock','trip-timeline','route-compare','stop-sequence-editor','origin-destination','trip-time-selector','service-calendar','time-zone-ticket','walking-radius']
 markup=[
  ('01 / Workflow', 'Choose an approval path, then throw the switch back to reverse it.',
   '<form><atlas-branch-stepper name="access-route" start-at="junction"></atlas-branch-stepper></form>'),
@@ -31,7 +31,9 @@ markup=[
  ('13 / Calendar','Inspect a service date. Unspecified days remain unknown.',
   '<atlas-service-calendar month="2026-12"></atlas-service-calendar>'),
  ('14 / Time zones','Inspect the same arrival in two station time zones.',
-  '<atlas-time-zone-ticket></atlas-time-zone-ticket>')
+  '<atlas-time-zone-ticket></atlas-time-zone-ticket>'),
+ ('15 / Walk access','Change the walking budget to see which stops are within reach.',
+  '<atlas-walking-radius></atlas-walking-radius>')
 ]
 page='''<!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,16 +44,16 @@ body{margin:0;padding:1.25rem 1rem 3rem}main{width:min(43rem,100%);margin:auto}
 mast-head{display:block;border-bottom:1px solid #9db2d5;padding:1.25rem 0 .85rem;margin-bottom:1.8rem}
 h1,p{margin:0}h1{font-size:clamp(2.6rem,10vw,4.25rem);font-weight:790;letter-spacing:-.075em;line-height:.98;margin:.2rem 0 .38rem}
 .mast-note{color:#375175;font-size:.91rem}.overline{font:720 .68rem/1.35 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#234585}.tag{display:inline-block;margin-bottom:.33rem}
-.deck{display:grid;gap:2rem}article{min-width:0}article>header{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:.45rem}
+.jump{margin:0 0 1.6rem;padding:.43rem .66rem;background:#f6f9ff;border:1px solid #a8bdde}.jump summary{cursor:pointer;font-size:.85rem;font-weight:720;padding:.23rem 0}.jump ul{padding:0;margin:.3rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.23rem .61rem;list-style:none}.jump a{display:block;min-height:2.2rem;padding:.28rem;color:#173d85;font-size:.84rem}.jump a:focus-visible{outline:2px solid #204fae}.deck article{scroll-margin-top:.9rem}.deck{display:grid;gap:2rem}article{min-width:0}article>header{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:.45rem}
 article>header p{font-size:.78rem;color:#314b70;text-align:right;line-height:1.27}
 @media(max-width:30rem){article>header{display:block}article>header p{text-align:left;margin-top:.2rem}body{padding-inline:.7rem}}
 </style>
 <main>
 <mast-head><p class="overline">Interactive preview · Metro edition</p><h1>Signal Atlas</h1><p class="mast-note">Metro controls for choosing a path, reading a disruption, finding a place, and checking departures.</p></mast-head>
-<div class="deck">
 '''
-for label,hint,component in markup:
- page+=f'<article><header><span class="overline">{label}</span><p>{hint}</p></header>{component}</article>\n'
+page+='<details class="jump"><summary>Jump to a control</summary><nav aria-label="Gallery index"><ul>'+''.join(f'<li><a href="#{slug}">{slug.replace("-", " ").title()}</a></li>' for slug in components)+'</ul></nav></details><div class="deck">\n'
+for slug,(label,hint,component) in zip(components,markup,strict=True):
+ page+=f'<article id="{slug}"><header><span class="overline">{label}</span><p>{hint}</p></header>{component}</article>\n'
 page+='</div></main>\n'
 for name in components:
  folder=kit/name
